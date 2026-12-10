@@ -1,0 +1,349 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.inscripcion {
+  padding-block: $space-2xl $space-3xl;
+}
+
+.inscripcion__layout {
+  @include container;
+  display: grid;
+  gap: $space-xl;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'cabecera'
+    'info'
+    'formulario';
+
+  @include desktop {
+    grid-template-columns: 320px 1fr;
+    grid-template-areas:
+      'cabecera cabecera'
+      'info     formulario';
+    align-items: start;
+  }
+}
+
+.inscripcion__header {
+  grid-area: cabecera;
+  padding-bottom: $space-lg;
+  border-bottom: 2px solid $color-primary;
+}
+
+.inscripcion__eyebrow {
+  margin: 0 0 $space-2xs;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.inscripcion__title {
+  margin: 0 0 $space-xs;
+  font-size: $text-3xl;
+
+  @include desktop {
+    font-size: $text-4xl;
+  }
+}
+
+.inscripcion__subtitle {
+  margin: 0;
+  max-width: 72ch;
+  color: $color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// Columna lateral de requisitos
+// --------------------------------------------------------------------------
+.inscripcion__info {
+  grid-area: info;
+
+  @include desktop {
+    position: sticky;
+    top: calc(#{$header-height} + #{$space-lg});
+  }
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-lg;
+  background-color: $color-dark;
+  border-top: 4px solid $color-primary;
+  border-radius: $radius-md;
+  color: $color-text-inverse;
+  box-shadow: $shadow-md;
+}
+
+.info-card__title {
+  margin: 0;
+  font-size: $text-xl;
+  color: $color-accent-light;
+}
+
+.info-card__list {
+  margin: 0;
+  padding-left: $space-lg;
+  display: grid;
+  gap: $space-sm;
+  font-size: $text-sm;
+  color: $color-text-inverse-muted;
+}
+
+.info-card__note {
+  margin: 0;
+  padding-top: $space-md;
+  border-top: 1px solid rgba(200, 200, 200, 0.2);
+  font-size: $text-xs;
+  color: $color-chrome;
+}
+
+// --------------------------------------------------------------------------
+// Formulario principal
+// --------------------------------------------------------------------------
+.inscripcion__contenido {
+  grid-area: formulario;
+}
+
+.form-card {
+  display: grid;
+  gap: $space-xl;
+  padding: $space-lg;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 4px solid $color-primary;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+
+  @include tablet {
+    padding: $space-xl;
+  }
+}
+
+.form-section {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form-section__title {
+  width: 100%;
+  margin-bottom: $space-md;
+  padding-bottom: $space-xs;
+  border-bottom: 1px solid $color-chrome;
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: 600;
+  color: $color-primary;
+}
+
+.form-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+
+  &--full {
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.form-field__label {
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.form-field__input,
+.form-field__select,
+.form-field__textarea {
+  width: 100%;
+  padding: $space-sm;
+  background-color: $color-bg;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+  font-family: $font-body;
+  font-size: $text-sm;
+  color: $color-text;
+  transition: border-color $transition-fast, background-color $transition-fast;
+
+  &:focus {
+    border-color: $color-primary;
+    background-color: $color-surface;
+  }
+}
+
+.form-field__input--mono {
+  font-family: $font-mono;
+}
+
+.form-field__input--error {
+  border-color: $color-error;
+  background-color: #fdf2f2;
+}
+
+.form-field__textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.form-field__error {
+  margin: 0;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-error;
+}
+
+// --------------------------------------------------------------------------
+// Subida de fotografía con vista previa
+// --------------------------------------------------------------------------
+.upload {
+  display: grid;
+  gap: $space-md;
+  padding: $space-md;
+  background-color: $color-bg;
+  border: 1px dashed $color-primary;
+  border-radius: $radius-md;
+}
+
+.upload__input {
+  width: 100%;
+  font-size: $text-sm;
+  color: $color-text;
+  cursor: pointer;
+}
+
+.upload__preview {
+  display: grid;
+  gap: $space-md;
+  align-items: center;
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: 220px 1fr;
+  }
+}
+
+.upload__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+}
+
+.upload__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-sm;
+}
+
+.upload__filename {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-muted;
+  word-break: break-all;
+}
+
+// --------------------------------------------------------------------------
+// Consentimiento y acciones
+// --------------------------------------------------------------------------
+.form-consent {
+  display: grid;
+  gap: $space-xs;
+  padding: $space-md;
+  background-color: $color-bg;
+  border-radius: $radius-sm;
+}
+
+.form-consent__label {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-sm;
+  font-size: $text-sm;
+  color: $color-text;
+  cursor: pointer;
+}
+
+.form-consent__checkbox {
+  margin-top: 3px;
+  accent-color: $color-primary;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+// --------------------------------------------------------------------------
+// Tarjeta de confirmación
+// --------------------------------------------------------------------------
+.confirmacion {
+  display: grid;
+  gap: $space-lg;
+  padding: $space-xl;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 4px solid $color-success;
+  border-radius: $radius-md;
+  box-shadow: $shadow-md;
+}
+
+.confirmacion__badge {
+  display: inline-block;
+  margin-bottom: $space-sm;
+  padding: $space-2xs $space-sm;
+  background-color: $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-text-inverse;
+}
+
+.confirmacion__title {
+  margin: 0 0 $space-xs;
+  font-size: $text-2xl;
+}
+
+.confirmacion__text {
+  margin: 0;
+  color: $color-text-muted;
+}
+
+.confirmacion__preview {
+  max-width: 480px;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  overflow: hidden;
+}
+
+.confirmacion__img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.confirmacion__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}

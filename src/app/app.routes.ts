@@ -26,6 +26,16 @@ export const routes: Routes = [
     title: 'Itinerario · I Rally Classic Motor',
     loadComponent: () => import('./pages/itinerario/itinerario').then((m) => m.Itinerario),
   },
-  // Próximas rutas: inscripcion, guia-estilo, no-encontrado
+  {
+    path: 'inscripcion',
+    title: 'Inscripción · I Rally Classic Motor',
+    loadComponent: () => import('./pages/inscripcion/inscripcion').then((m) => m.Inscripcion),
+  },
+  {
+    path: 'guia-estilo',
+    title: 'Guía de Estilo · I Rally Classic Motor',
+    loadComponent: () => import('./pages/guia-estilo/guia-estilo').then((m) => m.GuiaEstilo),
+  },
+  // Próxima ruta: no-encontrado
   { path: '**', redirectTo: 'inicio' },
 ];

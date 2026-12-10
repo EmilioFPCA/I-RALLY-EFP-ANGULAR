@@ -1,0 +1,528 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.guia {
+  padding-block: $space-2xl $space-3xl;
+}
+
+.guia__layout {
+  @include container;
+  display: grid;
+  gap: $space-xl;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'cabecera'
+    'colores'
+    'tipografia'
+    'espaciados'
+    'botones'
+    'componentes';
+}
+
+.guia__header {
+  grid-area: cabecera;
+  padding-bottom: $space-lg;
+  border-bottom: 2px solid $color-primary;
+}
+
+.guia__eyebrow {
+  margin: 0 0 $space-2xs;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.guia__title {
+  margin: 0 0 $space-xs;
+  font-size: $text-3xl;
+
+  @include desktop {
+    font-size: $text-4xl;
+  }
+}
+
+.guia__subtitle {
+  margin: 0;
+  max-width: 74ch;
+  color: $color-text-muted;
+}
+
+.guia__colores {
+  grid-area: colores;
+}
+
+.guia__tipografia {
+  grid-area: tipografia;
+}
+
+.guia__espaciados {
+  grid-area: espaciados;
+}
+
+.guia__botones {
+  grid-area: botones;
+}
+
+.guia__componentes {
+  grid-area: componentes;
+}
+
+// --------------------------------------------------------------------------
+// Contenedor común de sección de la guía
+// --------------------------------------------------------------------------
+.guia-bloque {
+  display: grid;
+  gap: $space-lg;
+  padding: $space-lg;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 4px solid $color-primary;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+
+  @include tablet {
+    padding: $space-xl;
+  }
+}
+
+.guia-bloque__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding-bottom: $space-sm;
+  border-bottom: 1px solid $color-chrome;
+}
+
+.guia-bloque__title {
+  margin: 0;
+  font-size: $text-2xl;
+}
+
+.guia-bloque__tag {
+  padding: $space-2xs $space-sm;
+  background-color: $color-primary-soft;
+  border: 1px solid $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-primary;
+}
+
+// --------------------------------------------------------------------------
+// 1. Swatches de color
+// --------------------------------------------------------------------------
+.swatch-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.swatch {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  background-color: $color-bg;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  overflow: hidden;
+  text-align: left;
+  cursor: pointer;
+  transition: transform $transition-fast, border-color $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: $color-primary;
+    box-shadow: $shadow-sm;
+  }
+}
+
+.swatch__preview {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: 76px;
+  padding: $space-xs $space-sm;
+  color: $color-text;
+
+  &--light-text {
+    color: $color-text-inverse;
+  }
+}
+
+.swatch__hex {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.swatch__info {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-sm;
+}
+
+.swatch__name {
+  font-size: $text-sm;
+  color: $color-text;
+}
+
+.swatch__var {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-primary;
+}
+
+.swatch__uso {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// 2. Tipografía
+// --------------------------------------------------------------------------
+.type-list {
+  display: grid;
+  gap: $space-md;
+}
+
+.type-sample {
+  padding: $space-md;
+  background-color: $color-bg;
+  border-left: 3px solid $color-primary;
+  border-radius: $radius-sm;
+}
+
+.type-sample__meta {
+  display: block;
+  margin-bottom: $space-xs;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-primary;
+}
+
+.type-sample__h1 {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $text-3xl;
+  font-weight: 600;
+
+  @include tablet {
+    font-size: $text-4xl;
+  }
+}
+
+.type-sample__h2 {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $text-2xl;
+  font-weight: 600;
+
+  @include tablet {
+    font-size: $text-3xl;
+  }
+}
+
+.type-sample__h3 {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $text-xl;
+  font-weight: 600;
+}
+
+.type-sample__body {
+  margin: 0;
+  max-width: 70ch;
+  color: $color-text-muted;
+}
+
+.type-sample__mono {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-sm;
+  color: $color-text;
+}
+
+// --------------------------------------------------------------------------
+// 3. Espaciados y breakpoints
+// --------------------------------------------------------------------------
+.spacing-layout {
+  display: grid;
+  gap: $space-xl;
+  grid-template-columns: 1fr;
+
+  @include desktop {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+  }
+}
+
+.spacing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: $space-xs;
+}
+
+.spacing-list__item {
+  display: grid;
+  grid-template-columns: 100px 115px 1fr;
+  align-items: center;
+  gap: $space-sm;
+  padding: $space-xs $space-sm;
+  background-color: $color-bg;
+  border-radius: $radius-sm;
+}
+
+.spacing-list__var {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-primary;
+}
+
+.spacing-list__val {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.spacing-list__bar {
+  display: block;
+  height: 12px;
+  max-width: 100%;
+  background-color: $color-primary;
+  border-radius: $radius-sm;
+}
+
+.bp-grid {
+  display: grid;
+  gap: $space-md;
+}
+
+.bp-card {
+  padding: $space-md;
+  background-color: $color-bg;
+  border: 1px solid $color-chrome;
+  border-left: 4px solid $color-primary;
+  border-radius: $radius-sm;
+}
+
+.bp-card__label {
+  display: block;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-primary;
+}
+
+.bp-card__size {
+  display: block;
+  margin-block: $space-2xs;
+  font-family: $font-mono;
+  font-size: $text-xl;
+}
+
+.bp-card__desc {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// 4. Botones en todos sus estados
+// --------------------------------------------------------------------------
+.btn-matrix {
+  display: grid;
+  gap: $space-lg;
+}
+
+.btn-group {
+  display: grid;
+  gap: $space-sm;
+  padding: $space-md;
+  background-color: $color-bg;
+  border-radius: $radius-md;
+
+  &--dark {
+    background-color: $color-dark;
+  }
+}
+
+.btn-group__title {
+  margin: 0;
+  font-size: $text-base;
+
+  &--light {
+    color: $color-text-inverse;
+  }
+}
+
+.btn-group__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+}
+
+.btn--demo-hover {
+  background-color: $color-primary-hover;
+}
+
+.btn--demo-outline-hover {
+  background-color: $color-primary;
+  color: $color-text-inverse;
+}
+
+.btn--demo-light-hover {
+  background-color: rgba(242, 243, 245, 0.14);
+  border-color: $color-text-inverse;
+}
+
+.btn--demo-focus {
+  @include focus-ring($color-primary);
+}
+
+.btn--demo-focus-light {
+  @include focus-ring($color-accent-light);
+}
+
+// --------------------------------------------------------------------------
+// 5. Componentes base
+// --------------------------------------------------------------------------
+.comp-grid {
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.comp-box {
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+  padding: $space-md;
+  background-color: $color-bg;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+
+  &--wide {
+    @include tablet {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.comp-box__title {
+  margin: 0;
+  font-size: $text-lg;
+}
+
+.comp-box__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+}
+
+.comp-box__inputs {
+  display: grid;
+  gap: $space-md;
+}
+
+.comp-box__text {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+.demo-badge {
+  padding: $space-2xs $space-sm;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+
+  &--primary {
+    background-color: $color-primary;
+    color: $color-text-inverse;
+  }
+
+  &--dark {
+    background-color: $color-dark;
+    color: $color-text-inverse;
+  }
+
+  &--stat {
+    background-color: $color-surface;
+    border: 1px solid $color-chrome;
+    color: $color-text;
+  }
+
+  &--stat-accent {
+    background-color: $color-primary-soft;
+    border: 1px solid $color-primary;
+    color: $color-primary;
+  }
+}
+
+.demo-field {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+}
+
+.demo-field__label {
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-text-muted;
+}
+
+.demo-field__input {
+  width: 100%;
+  padding: $space-sm;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+  font-family: $font-body;
+  font-size: $text-sm;
+  color: $color-text;
+
+  &--error {
+    border-color: $color-error;
+    background-color: #fdf2f2;
+  }
+}
+
+.demo-field__error {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-error;
+}
+
+.kbd {
+  padding: 2px 6px;
+  background-color: $color-dark;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-inverse;
+}

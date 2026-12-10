@@ -1,0 +1,230 @@
+<section class="guia" aria-labelledby="titulo-guia">
+  <div class="guia__layout">
+    <header class="guia__header">
+      <p class="guia__eyebrow">Sistema de Diseño · Tokens de _variables.scss</p>
+      <h1 id="titulo-guia" class="guia__title">Guía de Estilo Interactiva</h1>
+      <p class="guia__subtitle">
+        Documentación viva de la identidad visual del I Rally &amp; Concentración Histórica Classic
+        Motor: paleta cromática, jerarquía tipográfica, espaciados, botones en todos sus estados y
+        componentes base. Pulsa cualquier color para copiar su código hexadecimal.
+      </p>
+    </header>
+
+    <!-- 1. Paleta cromática -->
+    <section class="guia-bloque guia__colores" aria-labelledby="sec-colores">
+      <div class="guia-bloque__header">
+        <h2 id="sec-colores" class="guia-bloque__title">1. Paleta Cromática</h2>
+        <span class="guia-bloque__tag">Click para copiar HEX</span>
+      </div>
+
+      <div class="swatch-grid">
+        @for (color of colores; track color.variable) {
+          <button
+            type="button"
+            class="swatch"
+            [attr.aria-label]="'Copiar color ' + color.nombre + ' ' + color.hex"
+            (click)="copiarHex(color.hex)"
+          >
+            <div
+              class="swatch__preview"
+              [class.swatch__preview--light-text]="color.textoClaro"
+              [style.background-color]="color.hex"
+            >
+              <span class="swatch__hex">
+                {{ colorCopiado() === color.hex ? '¡Copiado!' : color.hex }}
+              </span>
+            </div>
+            <div class="swatch__info">
+              <strong class="swatch__name">{{ color.nombre }}</strong>
+              <code class="swatch__var">{{ color.variable }}</code>
+              <p class="swatch__uso">{{ color.uso }}</p>
+            </div>
+          </button>
+        }
+      </div>
+    </section>
+
+    <!-- 2. Jerarquía tipográfica -->
+    <section class="guia-bloque guia__tipografia" aria-labelledby="sec-tipografia">
+      <div class="guia-bloque__header">
+        <h2 id="sec-tipografia" class="guia-bloque__title">2. Jerarquía Tipográfica</h2>
+        <span class="guia-bloque__tag">Playfair · Inter · IBM Plex Mono</span>
+      </div>
+
+      <div class="type-list">
+        <article class="type-sample">
+          <span class="type-sample__meta">$font-display · Playfair Display · $text-4xl / $text-5xl</span>
+          <p class="type-sample__h1">H1 — I Rally &amp; Concentración Histórica</p>
+        </article>
+
+        <article class="type-sample">
+          <span class="type-sample__meta">$font-display · Playfair Display · $text-3xl (32px)</span>
+          <p class="type-sample__h2">H2 — Vehículos Destacados del Parque Cerrado</p>
+        </article>
+
+        <article class="type-sample">
+          <span class="type-sample__meta">$font-display · Playfair Display · $text-xl (20px)</span>
+          <p class="type-sample__h3">H3 — Ford Mustang Fastback GT390 · 1968</p>
+        </article>
+
+        <article class="type-sample">
+          <span class="type-sample__meta">$font-body · Inter · $text-base (16px)</span>
+          <p class="type-sample__body">
+            Elegancia atemporal y precisión técnica en pruebas de regularidad. Cuerpo de texto
+            optimizado para lectura prolongada con contraste WCAG AA/AAA sobre superficies gris
+            plata y perla.
+          </p>
+        </article>
+
+        <article class="type-sample">
+          <span class="type-sample__meta">$font-mono · IBM Plex Mono · $text-xs / $text-sm</span>
+          <p class="type-sample__mono">
+            08:30 H · 145 KM · 325 CV · 6.384 CC · 40.6171° N, 3.5856° O
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. Espaciados y Breakpoints -->
+    <section class="guia-bloque guia__espaciados" aria-labelledby="sec-espaciados">
+      <div class="guia-bloque__header">
+        <h2 id="sec-espaciados" class="guia-bloque__title">3. Espaciados y Breakpoints</h2>
+        <span class="guia-bloque__tag">Mobile-First · CSS Grid</span>
+      </div>
+
+      <div class="spacing-layout">
+        <ul class="spacing-list">
+          @for (esp of espaciados; track esp.variable) {
+            <li class="spacing-list__item">
+              <code class="spacing-list__var">{{ esp.variable }}</code>
+              <span class="spacing-list__val">{{ esp.px }}px ({{ esp.rem }})</span>
+              <span class="spacing-list__bar" [style.width.px]="esp.px * 2.5"></span>
+            </li>
+          }
+        </ul>
+
+        <div class="bp-grid">
+          <article class="bp-card">
+            <span class="bp-card__label">Base Móvil</span>
+            <strong class="bp-card__size">375px</strong>
+            <p class="bp-card__desc">1 columna · menú hamburguesa · `grid-template-areas` apiladas.</p>
+          </article>
+          <article class="bp-card">
+            <span class="bp-card__label">$bp-tablet</span>
+            <strong class="bp-card__size">768px</strong>
+            <p class="bp-card__desc">2 columnas · navegación horizontal · filtros en fila.</p>
+          </article>
+          <article class="bp-card">
+            <span class="bp-card__label">$bp-desktop</span>
+            <strong class="bp-card__size">1440px</strong>
+            <p class="bp-card__desc">3–4 columnas · barra lateral fija y mapa sincronizado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Botones en todos sus estados -->
+    <section class="guia-bloque guia__botones" aria-labelledby="sec-botones">
+      <div class="guia-bloque__header">
+        <h2 id="sec-botones" class="guia-bloque__title">4. Botones en Todos sus Estados</h2>
+        <span class="guia-bloque__tag">Default · Hover · Focus · Disabled</span>
+      </div>
+
+      <div class="btn-matrix">
+        <div class="btn-group">
+          <h3 class="btn-group__title">Primario (.btn--primary)</h3>
+          <div class="btn-group__row">
+            <button type="button" class="btn btn--primary">Default</button>
+            <button type="button" class="btn btn--primary btn--demo-hover">Hover</button>
+            <button type="button" class="btn btn--primary btn--demo-focus">Focus-Visible</button>
+            <button type="button" class="btn btn--primary" disabled>Disabled</button>
+          </div>
+        </div>
+
+        <div class="btn-group">
+          <h3 class="btn-group__title">Secundario (.btn--outline)</h3>
+          <div class="btn-group__row">
+            <button type="button" class="btn btn--outline">Default</button>
+            <button type="button" class="btn btn--outline btn--demo-outline-hover">Hover</button>
+            <button type="button" class="btn btn--outline btn--demo-focus">Focus-Visible</button>
+            <button type="button" class="btn btn--outline" disabled>Disabled</button>
+          </div>
+        </div>
+
+        <div class="btn-group btn-group--dark">
+          <h3 class="btn-group__title btn-group__title--light">
+            Sobre superficie oscura (.btn--outline-light)
+          </h3>
+          <div class="btn-group__row">
+            <button type="button" class="btn btn--outline-light">Default</button>
+            <button type="button" class="btn btn--outline-light btn--demo-light-hover">Hover</button>
+            <button type="button" class="btn btn--outline-light btn--demo-focus-light">
+              Focus-Visible
+            </button>
+            <button type="button" class="btn btn--outline-light" disabled>Disabled</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Componentes Base -->
+    <section class="guia-bloque guia__componentes" aria-labelledby="sec-componentes">
+      <div class="guia-bloque__header">
+        <h2 id="sec-componentes" class="guia-bloque__title">5. Componentes Base</h2>
+        <span class="guia-bloque__tag">Badges · Inputs · Tarjeta · Accesibilidad</span>
+      </div>
+
+      <div class="comp-grid">
+        <article class="comp-box">
+          <h3 class="comp-box__title">Badges y Etiquetas Técnicas</h3>
+          <div class="comp-box__badges">
+            <span class="demo-badge demo-badge--primary">Deportivo Clásico</span>
+            <span class="demo-badge demo-badge--dark">Dorsal #07</span>
+            <span class="demo-badge demo-badge--stat">1968</span>
+            <span class="demo-badge demo-badge--stat-accent">325 CV</span>
+            <span class="demo-badge demo-badge--stat">1480 kg</span>
+          </div>
+        </article>
+
+        <article class="comp-box">
+          <h3 class="comp-box__title">Campos de Formulario Interactivos</h3>
+          <div class="comp-box__inputs">
+            <div class="demo-field">
+              <label class="demo-field__label" for="demo-input-normal">Campo interactivo</label>
+              <input
+                id="demo-input-normal"
+                type="text"
+                class="demo-field__input"
+                [value]="demoInputValor()"
+                (input)="actualizarDemoInput($event)"
+              />
+            </div>
+            <div class="demo-field">
+              <label class="demo-field__label" for="demo-input-error">Campo con error WCAG</label>
+              <input
+                id="demo-input-error"
+                type="text"
+                class="demo-field__input demo-field__input--error"
+                value="2015"
+                aria-invalid="true"
+                aria-describedby="demo-err-msg"
+              />
+              <p id="demo-err-msg" class="demo-field__error">
+                Debe ser un vehículo clásico fabricado hasta 1995.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="comp-box comp-box--wide">
+          <h3 class="comp-box__title">Navegación por Teclado (:focus-visible)</h3>
+          <p class="comp-box__text">
+            Pulsa la tecla <kbd class="kbd">Tab</kbd> en esta página para comprobar el anillo de foco
+            visible en todos los enlaces, tarjetas de color, botones e inputs conforme a las pautas
+            WCAG.
+          </p>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
