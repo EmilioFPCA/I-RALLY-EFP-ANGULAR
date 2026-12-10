@@ -1,0 +1,66 @@
+<section class="detalle" aria-label="Ficha técnica del vehículo">
+  <div class="detalle__container">
+    @let coche = vehiculo();
+    <article class="detalle__layout">
+      <div class="detalle__nav">
+        <a class="detalle__back" routerLink="/catalogo">← Volver al catálogo</a>
+        @if (idSiguiente(); as siguiente) {
+          <a class="btn btn--outline" [routerLink]="['/catalogo', siguiente]">
+            Siguiente vehículo →
+          </a>
+        }
+      </div>
+
+      <figure class="detalle__media">
+        <img
+          class="detalle__img"
+          [src]="coche.imagen"
+          [alt]="coche.marca + ' ' + coche.modelo + ' del año ' + coche.anio"
+        />
+        <span class="detalle__dorsal">Dorsal #{{ coche.dorsal }}</span>
+      </figure>
+
+      <div class="detalle__ficha">
+        <p class="detalle__eyebrow">{{ coche.categoria }} · {{ coche.decada }}</p>
+        <h1 class="detalle__title">{{ coche.marca }} {{ coche.modelo }}</h1>
+        <p class="detalle__summary">{{ coche.resumen }}</p>
+
+        <dl class="specs">
+          <div class="specs__item">
+            <dt class="specs__term">Año</dt>
+            <dd class="specs__value">{{ coche.anio }}</dd>
+          </div>
+          <div class="specs__item">
+            <dt class="specs__term">Categoría</dt>
+            <dd class="specs__value">{{ coche.categoria }}</dd>
+          </div>
+          <div class="specs__item">
+            <dt class="specs__term">Potencia</dt>
+            <dd class="specs__value">{{ coche.potenciaCv }} CV</dd>
+          </div>
+          <div class="specs__item">
+            <dt class="specs__term">Motorización</dt>
+            <dd class="specs__value">{{ coche.cilindrada }}</dd>
+          </div>
+          <div class="specs__item">
+            <dt class="specs__term">Peso en orden</dt>
+            <dd class="specs__value">{{ coche.pesoKg }} kg</dd>
+          </div>
+          <div class="specs__item">
+            <dt class="specs__term">Dorsal oficial</dt>
+            <dd class="specs__value">#{{ coche.dorsal }}</dd>
+          </div>
+        </dl>
+
+        <div class="detalle__cta">
+          <a class="btn btn--primary" routerLink="/inscripcion">Inscribir mi clásico</a>
+        </div>
+      </div>
+
+      <section class="detalle__historial" aria-labelledby="titulo-historial">
+        <h2 id="titulo-historial" class="detalle__historial-title">Historial y Notas Técnicas</h2>
+        <p class="detalle__historial-text">{{ coche.historial }}</p>
+      </section>
+    </article>
+  </div>
+</section>

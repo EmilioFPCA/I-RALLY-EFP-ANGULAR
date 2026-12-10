@@ -1,0 +1,123 @@
+<section class="catalogo" aria-labelledby="titulo-catalogo">
+  <div class="catalogo__layout">
+    <header class="catalogo__header">
+      <p class="catalogo__eyebrow">Parque Cerrado · I Edición 2026</p>
+      <h1 id="titulo-catalogo" class="catalogo__title">Catálogo de Vehículos Clásicos</h1>
+      <p class="catalogo__subtitle">
+        Explora los automóviles inscritos en la concentración y prueba de regularidad. Filtra en
+        tiempo real por nombre, categoría o década y accede a la ficha técnica completa.
+      </p>
+    </header>
+
+    <aside class="catalogo__filters" aria-label="Filtros del catálogo">
+      <div class="filters">
+        <div class="filters__header">
+          <h2 class="filters__title">Filtrar vehículos</h2>
+          <p class="filters__count" aria-live="polite">
+            {{ vehiculosFiltrados().length }} de {{ totalVehiculos() }}
+          </p>
+        </div>
+
+        <div class="filters__group">
+          <label class="filters__label" for="filtro-busqueda">Buscar por marca o modelo</label>
+          <input
+            id="filtro-busqueda"
+            type="search"
+            class="filters__input"
+            placeholder="Ej. Mustang, Porsche, Chevrolet..."
+            [value]="busqueda()"
+            (input)="actualizarBusqueda($event)"
+          />
+        </div>
+
+        <div class="filters__group">
+          <label class="filters__label" for="filtro-categoria">Categoría</label>
+          <select
+            id="filtro-categoria"
+            class="filters__select"
+            [value]="categoriaSeleccionada()"
+            (change)="seleccionarCategoria($event)"
+          >
+            <option value="todas">Todas las categorías</option>
+            @for (categoria of categorias; track categoria) {
+              <option [value]="categoria">{{ categoria }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filters__group">
+          <label class="filters__label" for="filtro-decada">Década</label>
+          <select
+            id="filtro-decada"
+            class="filters__select"
+            [value]="decadaSeleccionada()"
+            (change)="seleccionarDecada($event)"
+          >
+            <option value="todas">Todas las décadas</option>
+            @for (decada of decadas; track decada) {
+              <option [value]="decada">{{ decada }}</option>
+            }
+          </select>
+        </div>
+
+        @if (hayFiltrosActivos()) {
+          <button type="button" class="btn btn--outline filters__reset" (click)="limpiarFiltros()">
+            Limpiar filtros
+          </button>
+        }
+      </div>
+    </aside>
+
+    <div class="catalogo__listado">
+      @if (cargando()) {
+        <p class="catalogo__status">Cargando catálogo de vehículos...</p>
+      } @else if (error()) {
+        <p class="catalogo__status catalogo__status--error">{{ error() }}</p>
+      } @else {
+        <div class="catalogo__grid">
+          @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
+            <article class="catalogo-card">
+              <a
+                class="catalogo-card__trigger"
+                [routerLink]="['/catalogo', vehiculo.id]"
+                [attr.aria-label]="'Ver ficha técnica de ' + vehiculo.marca + ' ' + vehiculo.modelo"
+              >
+                <div class="catalogo-card__media">
+                  <img
+                    class="catalogo-card__img"
+                    [src]="vehiculo.imagen"
+                    [alt]="vehiculo.marca + ' ' + vehiculo.modelo + ' del año ' + vehiculo.anio"
+                    loading="lazy"
+                  />
+                  <span class="catalogo-card__badge">{{ vehiculo.categoria }}</span>
+                </div>
+
+                <div class="catalogo-card__body">
+                  <h2 class="catalogo-card__title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h2>
+                  <ul class="catalogo-card__stats" aria-label="Especificaciones principales">
+                    <li class="catalogo-card__stat">{{ vehiculo.anio }}</li>
+                    <li class="catalogo-card__stat catalogo-card__stat--destacado">
+                      {{ vehiculo.potenciaCv }} CV
+                    </li>
+                    <li class="catalogo-card__stat">{{ vehiculo.pesoKg }} kg</li>
+                  </ul>
+                  <p class="catalogo-card__summary">{{ vehiculo.resumen }}</p>
+                </div>
+              </a>
+            </article>
+          } @empty {
+            <div class="catalogo__empty">
+              <p class="catalogo__empty-title">No hay vehículos que coincidan con tu búsqueda.</p>
+              <p class="catalogo__empty-text">
+                Prueba con otro término o restablece los filtros para ver todo el parque cerrado.
+              </p>
+              <button type="button" class="btn btn--primary" (click)="limpiarFiltros()">
+                Mostrar todos los vehículos
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

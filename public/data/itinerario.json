@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "hora": "08:30",
+    "titulo": "Verificaciones y Salida Oficial",
+    "ubicacion": "Algete · Plaza de la Constitución",
+    "tipo": "Salida",
+    "distanciaKm": 0,
+    "descripcion": "Concentración matinal de vehículos, entrega de dorsales, briefing de regularidad y salida escalonada cada 60 segundos.",
+    "coordenadas": "40.5964° N, 3.4979° O",
+    "lat": 40.5964,
+    "lng": -3.4979
+  },
+  {
+    "id": 2,
+    "hora": "09:45",
+    "titulo": "Etapa 1 · Valle del Jarama",
+    "ubicacion": "Fuente el Saz de Jarama → Talamanca",
+    "tipo": "Enlace",
+    "distanciaKm": 24,
+    "descripcion": "Primer tramo fluido por carreteras secundarias paralelas al río Jarama para calentar mecánicas clásicas y calibrar el terratrip.",
+    "coordenadas": "40.6331° N, 3.5112° O",
+    "lat": 40.6331,
+    "lng": -3.5112
+  },
+  {
+    "id": 3,
+    "hora": "11:00",
+    "titulo": "Tramo Cronometrado · Sierra Norte",
+    "ubicacion": "Torrelaguna → Patones de Arriba",
+    "tipo": "Regularidad",
+    "distanciaKm": 38,
+    "descripcion": "Sector técnico de regularidad a media impuesta (48 km/h) con curvas enlazadas, cambios de rasante y controles secretos de paso.",
+    "coordenadas": "40.8278° N, 3.5386° O",
+    "lat": 40.8278,
+    "lng": -3.5386
+  },
+  {
+    "id": 4,
+    "hora": "12:30",
+    "titulo": "Reagrupamiento y Exposición Abierta",
+    "ubicacion": "Mirador de la Presa de El Atazar",
+    "tipo": "Reagrupamiento",
+    "distanciaKm": 26,
+    "descripcion": "Parada panorámica de 45 minutos junto al embalse para avituallamiento, descanso de pilotos y exhibición abierta al público.",
+    "coordenadas": "40.9102° N, 3.4704° O",
+    "lat": 40.9102,
+    "lng": -3.4704
+  },
+  {
+    "id": 5,
+    "hora": "14:00",
+    "titulo": "Etapa 2 · Descenso por El Molar",
+    "ubicacion": "El Vellón → El Molar → San Agustín",
+    "tipo": "Regularidad",
+    "distanciaKm": 35,
+    "descripcion": "Segundo tramo de regularidad de regreso hacia el sur con vistas abiertas a la sierra y paso por la antigua carretera de Burgos.",
+    "coordenadas": "40.7351° N, 3.5819° O",
+    "lat": 40.7351,
+    "lng": -3.5819
+  },
+  {
+    "id": 6,
+    "hora": "15:30",
+    "titulo": "Meta, Vuelta de Honor y Trofeos",
+    "ubicacion": "Circuito de Madrid Jarama – RACE",
+    "tipo": "Meta",
+    "distanciaKm": 22,
+    "descripcion": "Llegada al Paddock del Circuito del Jarama, vuelta de honor controlada al trazado histórico y ceremonia de entrega de trofeos a las 17:00 h.",
+    "coordenadas": "40.6171° N, 3.5856° O",
+    "lat": 40.6171,
+    "lng": -3.5856
+  }
+]

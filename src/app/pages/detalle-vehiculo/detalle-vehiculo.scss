@@ -1,0 +1,187 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.detalle {
+  padding-block: $space-2xl $space-3xl;
+}
+
+.detalle__container {
+  @include container;
+}
+
+.detalle__layout {
+  display: grid;
+  gap: $space-xl;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'volver'
+    'imagen'
+    'ficha'
+    'historial';
+
+  @include tablet {
+    grid-template-columns: 1.15fr 1fr;
+    grid-template-areas:
+      'volver    volver'
+      'imagen    ficha'
+      'historial historial';
+    align-items: start;
+  }
+}
+
+.detalle__nav {
+  grid-area: volver;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-md;
+  padding-bottom: $space-md;
+  border-bottom: 1px solid $color-chrome;
+}
+
+.detalle__back {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-primary;
+
+  &:hover {
+    color: $color-primary-hover;
+    text-decoration: underline;
+  }
+}
+
+.detalle__media {
+  grid-area: imagen;
+  position: relative;
+  margin: 0;
+  aspect-ratio: 16 / 10;
+  background-color: $color-dark;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.detalle__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detalle__dorsal {
+  position: absolute;
+  top: $space-md;
+  left: $space-md;
+  padding: $space-2xs $space-sm;
+  background-color: $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-inverse;
+}
+
+.detalle__ficha {
+  grid-area: ficha;
+  display: flex;
+  flex-direction: column;
+  gap: $space-md;
+}
+
+.detalle__eyebrow {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.detalle__title {
+  margin: 0;
+  font-size: $text-2xl;
+
+  @include tablet {
+    font-size: $text-3xl;
+  }
+}
+
+.detalle__summary {
+  margin: 0;
+  color: $color-text-muted;
+}
+
+.specs {
+  margin: 0;
+  display: grid;
+  gap: $space-sm;
+  grid-template-columns: repeat(2, 1fr);
+  padding: $space-md;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 4px solid $color-primary;
+  border-radius: $radius-md;
+}
+
+.specs__item {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-xs;
+  border-left: 2px solid $color-primary;
+}
+
+.specs__term {
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-accent;
+}
+
+.specs__value {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-sm;
+  color: $color-text;
+}
+
+.detalle__cta {
+  margin-top: $space-xs;
+}
+
+.detalle__historial {
+  grid-area: historial;
+  padding: $space-xl;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-left: 4px solid $color-primary;
+  border-radius: $radius-md;
+}
+
+.detalle__historial-title {
+  margin: 0 0 $space-sm;
+  font-size: $text-xl;
+}
+
+.detalle__historial-text {
+  margin: 0;
+  max-width: 78ch;
+  color: $color-text-muted;
+}
+
+.detalle__status,
+.detalle__not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-md;
+  padding: $space-xl;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+}

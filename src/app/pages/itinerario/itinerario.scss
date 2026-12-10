@@ -1,0 +1,419 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.itinerario {
+  padding-block: $space-2xl $space-3xl;
+}
+
+.itinerario__layout {
+  @include container;
+  display: grid;
+  gap: $space-xl;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'cabecera'
+    'resumen'
+    'mapa'
+    'cronograma';
+
+  @include desktop {
+    grid-template-columns: 1fr 1.2fr;
+    grid-template-areas:
+      'cabecera   cabecera'
+      'resumen    resumen'
+      'cronograma mapa';
+    align-items: start;
+  }
+}
+
+.itinerario__header {
+  grid-area: cabecera;
+  padding-bottom: $space-lg;
+  border-bottom: 2px solid $color-primary;
+}
+
+.itinerario__eyebrow {
+  margin: 0 0 $space-2xs;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.itinerario__title {
+  margin: 0 0 $space-xs;
+  font-size: $text-3xl;
+
+  @include desktop {
+    font-size: $text-4xl;
+  }
+}
+
+.itinerario__subtitle {
+  margin: 0;
+  max-width: 72ch;
+  color: $color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// Resumen de métricas
+// --------------------------------------------------------------------------
+.itinerario__resumen {
+  grid-area: resumen;
+  display: grid;
+  gap: $space-md;
+  grid-template-columns: repeat(2, 1fr);
+
+  @include tablet {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.metrica {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+  padding: $space-md;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 3px solid $color-primary;
+  border-radius: $radius-md;
+  box-shadow: $shadow-sm;
+
+  &--meta {
+    background-color: $color-dark;
+    border-color: $color-primary;
+    color: $color-text-inverse;
+  }
+}
+
+.metrica__label {
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-accent;
+}
+
+.metrica__value {
+  font-family: $font-mono;
+  font-size: $text-lg;
+  font-weight: 600;
+}
+
+.itinerario__status {
+  grid-column: 1 / -1;
+  padding: $space-lg;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  color: $color-text-muted;
+
+  &--error {
+    border-color: $color-error;
+    color: $color-error;
+  }
+}
+
+// --------------------------------------------------------------------------
+// Cronograma interactivo (alineado en cabecera con la tarjeta del mapa)
+// --------------------------------------------------------------------------
+.itinerario__cronograma {
+  grid-area: cronograma;
+}
+
+.cronograma-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 4px solid $color-primary;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.cronograma-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-md $space-lg;
+  background-color: $color-dark;
+  color: $color-text-inverse;
+}
+
+.cronograma-card__title {
+  margin: 0;
+  font-size: $text-xl;
+  color: $color-text-inverse;
+}
+
+.cronograma-card__subtitle {
+  margin: $space-2xs 0 0;
+  font-size: $text-xs;
+  color: $color-text-inverse-muted;
+}
+
+.timeline {
+  position: relative;
+  margin: 0;
+  padding: $space-md;
+  list-style: none;
+  display: grid;
+  gap: $space-sm;
+}
+
+.timeline__card {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: $space-md;
+  align-items: start;
+  padding: $space-md;
+  background-color: $color-bg;
+  border: 1px solid $color-chrome;
+  border-left: 4px solid $color-chrome-dark;
+  border-radius: $radius-md;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color $transition-fast, background-color $transition-fast,
+    transform $transition-fast, box-shadow $transition-fast;
+
+  &:hover {
+    border-left-color: $color-primary;
+    transform: translateX(3px);
+    box-shadow: $shadow-sm;
+  }
+
+  &--recorrida {
+    border-color: rgba(125, 25, 40, 0.45);
+    border-left: 5px solid $color-primary;
+    background-color: $color-primary-soft;
+  }
+
+  &--activa {
+    border-color: $color-primary;
+    border-left: 6px solid $color-primary;
+    background-color: $color-primary-soft;
+    box-shadow: $shadow-md;
+  }
+
+  &--meta {
+    border-left-color: $color-primary;
+  }
+}
+
+.timeline__hora {
+  padding: $space-2xs $space-xs;
+  background-color: $color-dark;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-text-inverse;
+}
+
+.timeline__card--recorrida .timeline__hora {
+  background-color: $color-primary-hover;
+}
+
+.timeline__card--activa .timeline__hora {
+  background-color: $color-primary;
+}
+
+.timeline__body {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2xs;
+}
+
+.timeline__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+}
+
+.timeline__tipo {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.timeline__km {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.timeline__titulo {
+  margin: 0;
+  font-size: $text-lg;
+  color: $color-text;
+}
+
+.timeline__ubicacion {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// Mapa interactivo y ficha de etapa seleccionada
+// --------------------------------------------------------------------------
+.itinerario__mapa {
+  grid-area: mapa;
+
+  @include desktop {
+    position: sticky;
+    top: calc(#{$header-height} + #{$space-lg});
+  }
+}
+
+.mapa-card {
+  display: flex;
+  flex-direction: column;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 4px solid $color-primary;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-md;
+}
+
+.mapa-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding: $space-md $space-lg;
+  background-color: $color-dark;
+  color: $color-text-inverse;
+}
+
+.mapa-card__title {
+  margin: 0;
+  font-size: $text-xl;
+  color: $color-text-inverse;
+}
+
+.mapa-card__subtitle {
+  margin: $space-2xs 0 0;
+  font-size: $text-xs;
+  color: $color-text-inverse-muted;
+}
+
+.mapa-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-xs;
+}
+
+.mapa-card__progreso {
+  padding: $space-2xs $space-sm;
+  background-color: $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-text-inverse;
+}
+
+.mapa-card__fit {
+  padding: $space-2xs $space-sm;
+  background-color: transparent;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+  color: $color-text-inverse;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  cursor: pointer;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background-color: $color-primary;
+    border-color: $color-primary;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-accent-light);
+  }
+}
+
+.mapa-canvas {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 360px;
+  background-color: $color-bg;
+  overflow: hidden;
+
+  @include tablet {
+    height: 420px;
+  }
+}
+
+.mapa-detalle {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+  padding: $space-lg;
+}
+
+.mapa-detalle__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+}
+
+.mapa-detalle__badge {
+  padding: $space-2xs $space-xs;
+  background-color: $color-primary-soft;
+  border: 1px solid $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-primary;
+}
+
+.mapa-detalle__coords {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.mapa-detalle__title {
+  margin: $space-2xs 0 0;
+  font-size: $text-xl;
+}
+
+.mapa-detalle__place {
+  margin: 0;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-primary;
+}
+
+.mapa-detalle__desc {
+  margin: 0 0 $space-sm;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+.mapa-detalle__controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: $space-sm;
+  padding-top: $space-sm;
+  border-top: 1px solid $color-chrome;
+}

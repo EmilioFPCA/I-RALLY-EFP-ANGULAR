@@ -1,0 +1,138 @@
+<section class="itinerario" aria-labelledby="titulo-itinerario">
+  <div class="itinerario__layout">
+    <header class="itinerario__header">
+      <p class="itinerario__eyebrow">Programa Oficial · Alrededores del Jarama &amp; Sierra Norte</p>
+      <h1 id="titulo-itinerario" class="itinerario__title">Itinerario y Mapa de Etapas</h1>
+      <p class="itinerario__subtitle">
+        Recorrido real por las carreteras del norte de Madrid con llegada, vuelta de honor y
+        entrega de trofeos en el <strong>Circuito de Madrid Jarama – RACE</strong>. Pulsa cualquier
+        marcador del mapa o etapa del cronograma para seguir el recorrido.
+      </p>
+    </header>
+
+    <div class="itinerario__resumen" aria-label="Resumen técnico de la ruta">
+      <article class="metrica">
+        <span class="metrica__label">Recorrido total</span>
+        <strong class="metrica__value">{{ distanciaTotal() }} km</strong>
+      </article>
+      <article class="metrica">
+        <span class="metrica__label">Hitos y etapas</span>
+        <strong class="metrica__value">{{ etapas().length }} puntos</strong>
+      </article>
+      <article class="metrica">
+        <span class="metrica__label">Horario oficial</span>
+        <strong class="metrica__value">08:30 – 17:00</strong>
+      </article>
+      <article class="metrica metrica--meta">
+        <span class="metrica__label">Meta oficial</span>
+        <strong class="metrica__value">Circuito del Jarama</strong>
+      </article>
+    </div>
+
+    @if (cargando()) {
+      <p class="itinerario__status">Cargando programa oficial y mapa de ruta...</p>
+    } @else if (error()) {
+      <p class="itinerario__status itinerario__status--error">{{ error() }}</p>
+    } @else {
+      <section class="itinerario__cronograma" aria-labelledby="titulo-cronograma">
+        <div class="cronograma-card">
+          <div class="cronograma-card__header">
+            <div>
+              <h2 id="titulo-cronograma" class="cronograma-card__title">Cronograma de la Jornada</h2>
+              <p class="cronograma-card__subtitle">
+                Etapa {{ etapaActivaId() }} de {{ etapas().length }} seleccionada
+              </p>
+            </div>
+          </div>
+
+          <ol class="timeline">
+            @for (etapa of etapas(); track etapa.id) {
+              <li class="timeline__item">
+                <button
+                  type="button"
+                  class="timeline__card"
+                  [class.timeline__card--recorrida]="etapa.id < etapaActivaId()"
+                  [class.timeline__card--activa]="etapa.id === etapaActivaId()"
+                  [class.timeline__card--meta]="etapa.tipo === 'Meta'"
+                  [attr.aria-pressed]="etapa.id === etapaActivaId()"
+                  (click)="seleccionarEtapa(etapa.id)"
+                >
+                  <span class="timeline__hora">{{ etapa.hora }}</span>
+                  <div class="timeline__body">
+                    <div class="timeline__top">
+                      <span class="timeline__tipo">{{ etapa.tipo }}</span>
+                      @if (etapa.distanciaKm > 0) {
+                        <span class="timeline__km">+{{ etapa.distanciaKm }} km</span>
+                      }
+                    </div>
+                    <h3 class="timeline__titulo">{{ etapa.titulo }}</h3>
+                    <p class="timeline__ubicacion">{{ etapa.ubicacion }}</p>
+                  </div>
+                </button>
+              </li>
+            }
+          </ol>
+        </div>
+      </section>
+
+      <aside class="itinerario__mapa" aria-labelledby="titulo-mapa-ruta">
+        <div class="mapa-card">
+          <div class="mapa-card__header">
+            <div>
+              <h2 id="titulo-mapa-ruta" class="mapa-card__title">Mapa Interactivo de la Ruta</h2>
+              <p class="mapa-card__subtitle">
+                Alrededores de la Sierra Norte → Meta: Circuito del Jarama
+              </p>
+            </div>
+            <div class="mapa-card__actions">
+              <span class="mapa-card__progreso">
+                {{ distanciaAcumulada() }} / {{ distanciaTotal() }} km
+              </span>
+              <button type="button" class="mapa-card__fit" (click)="verRutaCompleta()">
+                Ver ruta completa
+              </button>
+            </div>
+          </div>
+
+          <div
+            #mapaRef
+            class="mapa-canvas"
+            role="region"
+            aria-label="Mapa interactivo de OpenStreetMap con las etapas del rally hasta el Circuito del Jarama"
+          ></div>
+
+          @if (etapaActiva(); as activa) {
+            <div class="mapa-detalle" aria-live="polite">
+              <div class="mapa-detalle__top">
+                <span class="mapa-detalle__badge">Etapa {{ activa.id }} · {{ activa.tipo }}</span>
+                <span class="mapa-detalle__coords">{{ activa.coordenadas }}</span>
+              </div>
+              <h3 class="mapa-detalle__title">{{ activa.hora }} h — {{ activa.titulo }}</h3>
+              <p class="mapa-detalle__place">{{ activa.ubicacion }}</p>
+              <p class="mapa-detalle__desc">{{ activa.descripcion }}</p>
+
+              <div class="mapa-detalle__controls">
+                <button
+                  type="button"
+                  class="btn btn--outline"
+                  [disabled]="activa.id === 1"
+                  (click)="etapaAnterior()"
+                >
+                  ← Etapa anterior
+                </button>
+                <button
+                  type="button"
+                  class="btn btn--primary"
+                  [disabled]="activa.id === etapas().length"
+                  (click)="etapaSiguiente()"
+                >
+                  Siguiente etapa →
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </aside>
+    }
+  </div>
+</section>
