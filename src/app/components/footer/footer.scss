@@ -1,0 +1,119 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.footer {
+  background: linear-gradient(180deg, $color-primary-dark 0%, $color-dark 45%);
+  color: $color-text-inverse;
+  border-top: 4px solid $color-primary;
+  padding-block: $space-2xl $space-lg;
+}
+
+.footer__inner {
+  @include container;
+  display: grid;
+  gap: $space-xl;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'brand'
+    'nav'
+    'info'
+    'bottom';
+
+  @include tablet {
+    grid-template-columns: 1.2fr 1fr;
+    grid-template-areas:
+      'brand  brand'
+      'nav    info'
+      'bottom bottom';
+  }
+
+  @include desktop {
+    grid-template-columns: 1.4fr 1fr 1.1fr;
+    grid-template-areas:
+      'brand  nav    info'
+      'bottom bottom bottom';
+  }
+}
+
+.footer__brand {
+  grid-area: brand;
+  display: flex;
+  flex-direction: column;
+  gap: $space-sm;
+}
+
+.footer__logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  mix-blend-mode: screen;
+}
+
+.footer__tagline {
+  max-width: 40ch;
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-text-inverse-muted;
+}
+
+.footer__nav {
+  grid-area: nav;
+}
+
+.footer__info {
+  grid-area: info;
+}
+
+.footer__heading {
+  margin-bottom: $space-sm;
+  font-family: $font-display;
+  font-size: $text-lg;
+  color: $color-accent-light;
+}
+
+.footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.footer__link {
+  font-size: $text-sm;
+  color: $color-text-inverse-muted;
+  transition: color $transition-fast;
+
+  &:hover {
+    color: $color-text-inverse;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-accent-light);
+  }
+}
+
+.footer__text {
+  margin: 0 0 $space-xs;
+  font-size: $text-sm;
+  color: $color-text-inverse-muted;
+
+  &--mono {
+    font-family: $font-mono;
+    color: $color-text-inverse;
+  }
+}
+
+.footer__bottom {
+  grid-area: bottom;
+  padding-top: $space-lg;
+  border-top: 1px solid rgba(200, 200, 200, 0.16);
+}
+
+.footer__copy {
+  margin: 0;
+  font-size: $text-xs;
+  color: $color-chrome-dark;
+  text-align: center;
+}

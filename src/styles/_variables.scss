@@ -1,0 +1,71 @@
+// ==========================================================================
+// Design Tokens — I Rally & Concentración Histórica Classic Motor
+// ==========================================================================
+
+// Paleta cromática (Burdeos / Rojo Clásico + Cuero + Gris Metálico / Grafito)
+$color-primary: #7d1928;
+$color-primary-hover: #5c101c;
+$color-primary-dark: #3b0b13;
+$color-primary-soft: #f0dfe2;
+
+$color-accent: #a67c52;
+$color-accent-light: #c49b72;
+$color-chrome: #aeb1b5;
+$color-chrome-dark: #6e7175;
+
+$color-bg: #dfe1e4;
+$color-surface: #f4f5f6;
+$color-dark: #141213;
+$color-dark-elevated: #232427;
+
+$color-text: #1c191a;
+$color-text-muted: #4e5155;
+$color-text-inverse: #f2f3f5;
+$color-text-inverse-muted: #c2c4c8;
+
+$color-error: #b3261e;
+$color-success: #2e6f40;
+
+// Tipografías
+$font-display: 'Playfair Display', Georgia, serif;
+$font-body: 'Inter', system-ui, -apple-system, sans-serif;
+$font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+// Escala tipográfica
+$text-xs: 0.75rem;    // 12px
+$text-sm: 0.875rem;   // 14px
+$text-base: 1rem;     // 16px
+$text-lg: 1.125rem;   // 18px
+$text-xl: 1.25rem;    // 20px
+$text-2xl: 1.5rem;    // 24px
+$text-3xl: 2rem;      // 32px
+$text-4xl: 2.75rem;   // 44px
+$text-5xl: 3.5rem;    // 56px
+
+// Espaciados
+$space-2xs: 0.25rem;  // 4px
+$space-xs: 0.5rem;    // 8px
+$space-sm: 0.75rem;   // 12px
+$space-md: 1rem;      // 16px
+$space-lg: 1.5rem;    // 24px
+$space-xl: 2rem;      // 32px
+$space-2xl: 3rem;     // 48px
+$space-3xl: 4.5rem;   // 72px
+
+// Layout y bordes
+$container-max: 1280px;
+$header-height: 76px;
+$radius-sm: 4px;
+$radius-md: 8px;
+$radius-lg: 12px;
+
+// Sombras y transiciones
+$shadow-sm: 0 2px 8px rgba(20, 18, 19, 0.06);
+$shadow-md: 0 8px 24px rgba(20, 18, 19, 0.12);
+$transition-fast: 180ms ease;
+$transition-base: 300ms ease;
+$transition-slow: 600ms cubic-bezier(0.22, 1, 0.36, 1);
+
+// Breakpoints Mobile-First (base: 375px)
+$bp-tablet: 768px;
+$bp-desktop: 1440px;

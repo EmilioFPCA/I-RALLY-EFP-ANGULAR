@@ -1,0 +1,81 @@
+<header class="header" [class.header--oculto]="introActiva()">
+  <div class="header__inner">
+    <a
+      class="header__brand"
+      routerLink="/inicio"
+      aria-label="I Rally Classic Motor — Ir a inicio"
+      (click)="cerrarMenu()"
+    >
+      <img
+        class="header__logo"
+        src="logo-oscuro.png"
+        alt="Logotipo I Rally Classic Motor"
+        width="56"
+        height="56"
+      />
+      <span class="header__title">Classic Motor</span>
+    </a>
+
+    <button
+      type="button"
+      class="header__toggle"
+      [attr.aria-expanded]="menuAbierto()"
+      aria-controls="nav-principal"
+      aria-label="Abrir o cerrar menú de navegación"
+      (click)="alternarMenu()"
+    >
+      <span class="header__toggle-bar"></span>
+      <span class="header__toggle-bar"></span>
+      <span class="header__toggle-bar"></span>
+    </button>
+
+    <nav
+      id="nav-principal"
+      class="header__nav"
+      [class.header__nav--abierto]="menuAbierto()"
+      aria-label="Navegación principal"
+    >
+      <a
+        class="header__link"
+        routerLink="/inicio"
+        routerLinkActive="header__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        (click)="cerrarMenu()"
+      >
+        Inicio
+      </a>
+      <a
+        class="header__link"
+        routerLink="/catalogo"
+        routerLinkActive="header__link--active"
+        (click)="cerrarMenu()"
+      >
+        Catálogo
+      </a>
+      <a
+        class="header__link"
+        routerLink="/itinerario"
+        routerLinkActive="header__link--active"
+        (click)="cerrarMenu()"
+      >
+        Itinerario
+      </a>
+      <a
+        class="header__link"
+        routerLink="/inscripcion"
+        routerLinkActive="header__link--active"
+        (click)="cerrarMenu()"
+      >
+        Inscripción
+      </a>
+      <a
+        class="header__link header__link--destacado"
+        routerLink="/guia-estilo"
+        routerLinkActive="header__link--active"
+        (click)="cerrarMenu()"
+      >
+        Guía de Estilo
+      </a>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,179 @@
+@use 'variables' as *;
+@use 'mixins' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: $font-body;
+  font-size: $text-base;
+  line-height: 1.6;
+  color: $color-text;
+  background-color: $color-bg;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.sin-scroll {
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 $space-sm;
+  font-family: $font-display;
+  font-weight: 600;
+  line-height: 1.2;
+  color: $color-text;
+}
+
+p {
+  margin: 0 0 $space-md;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  @include focus-ring($color-primary);
+}
+
+// Botones base reutilizables (BEM)
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-xs;
+  padding: $space-sm $space-lg;
+  border: 1px solid transparent;
+  border-radius: $radius-sm;
+  font-family: $font-body;
+  font-size: $text-sm;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast,
+    border-color $transition-fast, transform $transition-fast;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.btn--primary {
+  background-color: $color-primary;
+  color: $color-text-inverse;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary-hover;
+  }
+}
+
+.btn--outline {
+  background-color: transparent;
+  border-color: $color-primary;
+  color: $color-primary;
+
+  &:hover:not(:disabled) {
+    background-color: $color-primary;
+    color: $color-text-inverse;
+  }
+}
+
+.btn--outline-light {
+  background-color: transparent;
+  border-color: $color-chrome;
+  color: $color-text-inverse;
+
+  &:hover:not(:disabled) {
+    background-color: rgba(242, 243, 245, 0.14);
+    border-color: $color-text-inverse;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-accent-light);
+  }
+}
+
+// Utilidad accesible para lectores de pantalla
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// Marcadores personalizados de Leaflet para el mapa de Itinerario
+.leaflet-container img {
+  max-width: none !important;
+  max-height: none !important;
+}
+
+.rally-pin-wrapper {
+  background: transparent;
+  border: none;
+}
+
+.rally-pin {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background-color: $color-dark;
+  border: 2px solid $color-text-inverse;
+  border-radius: 50%;
+  color: $color-text-inverse;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 700;
+  box-shadow: 0 3px 10px rgba(20, 18, 19, 0.45);
+  transition: transform $transition-fast, background-color $transition-fast;
+}
+
+.rally-pin--recorrido {
+  background-color: $color-primary-hover;
+  border-color: $color-accent-light;
+}
+
+.rally-pin--activo {
+  background-color: $color-primary;
+  border-color: $color-text-inverse;
+  transform: scale(1.22);
+  box-shadow: 0 0 0 5px rgba(125, 25, 40, 0.4);
+}
+
+.rally-pin--meta {
+  width: 36px;
+  height: 36px;
+  border-color: $color-accent-light;
+}
