@@ -76,35 +76,7 @@
       } @else {
         <div class="catalogo__grid">
           @for (vehiculo of vehiculosFiltrados(); track vehiculo.id) {
-            <article class="catalogo-card">
-              <a
-                class="catalogo-card__trigger"
-                [routerLink]="['/catalogo', vehiculo.id]"
-                [attr.aria-label]="'Ver ficha técnica de ' + vehiculo.marca + ' ' + vehiculo.modelo"
-              >
-                <div class="catalogo-card__media">
-                  <img
-                    class="catalogo-card__img"
-                    [src]="vehiculo.imagen"
-                    [alt]="vehiculo.marca + ' ' + vehiculo.modelo + ' del año ' + vehiculo.anio"
-                    loading="lazy"
-                  />
-                  <span class="catalogo-card__badge">{{ vehiculo.categoria }}</span>
-                </div>
-
-                <div class="catalogo-card__body">
-                  <h2 class="catalogo-card__title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h2>
-                  <ul class="catalogo-card__stats" aria-label="Especificaciones principales">
-                    <li class="catalogo-card__stat">{{ vehiculo.anio }}</li>
-                    <li class="catalogo-card__stat catalogo-card__stat--destacado">
-                      {{ vehiculo.potenciaCv }} CV
-                    </li>
-                    <li class="catalogo-card__stat">{{ vehiculo.pesoKg }} kg</li>
-                  </ul>
-                  <p class="catalogo-card__summary">{{ vehiculo.resumen }}</p>
-                </div>
-              </a>
-            </article>
+            <app-tarjeta-vehiculo [vehiculo]="vehiculo" />
           } @empty {
             <div class="catalogo__empty">
               <p class="catalogo__empty-title">No hay vehículos que coincidan con tu búsqueda.</p>

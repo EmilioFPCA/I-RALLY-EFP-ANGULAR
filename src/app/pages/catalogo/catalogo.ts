@@ -1,10 +1,11 @@
 import { Component, computed, effect, inject, input, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
+import { TarjetaVehiculo } from '../../components/tarjeta-vehiculo/tarjeta-vehiculo';
 import { CategoriaVehiculo } from '../../models/vehiculo';
 import { Vehiculos } from '../../services/vehiculos';
 
 @Component({
-  imports: [RouterLink],
+  imports: [TarjetaVehiculo],
   selector: 'app-catalogo',
   styleUrl: './catalogo.scss',
   templateUrl: './catalogo.html',

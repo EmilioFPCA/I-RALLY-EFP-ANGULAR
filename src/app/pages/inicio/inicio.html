@@ -61,34 +61,7 @@
                 <span class="destacado-grupo__categoria-flecha" aria-hidden="true">→</span>
               </a>
 
-              <article class="vehiculo-card">
-                <a
-                  class="vehiculo-card__trigger"
-                  [routerLink]="['/catalogo', vehiculo.id]"
-                  [attr.aria-label]="'Ver ficha técnica de ' + vehiculo.marca + ' ' + vehiculo.modelo"
-                >
-                  <div class="vehiculo-card__media">
-                    <img
-                      class="vehiculo-card__img"
-                      [src]="vehiculo.imagen"
-                      [alt]="vehiculo.marca + ' ' + vehiculo.modelo + ' del año ' + vehiculo.anio"
-                      loading="lazy"
-                    />
-                    <span class="vehiculo-card__badge">#{{ vehiculo.dorsal }}</span>
-                  </div>
-                  <div class="vehiculo-card__body">
-                    <p class="vehiculo-card__meta">
-                      <span>{{ vehiculo.anio }}</span>
-                      <span>·</span>
-                      <span>{{ vehiculo.potenciaCv }} CV</span>
-                      <span>·</span>
-                      <span>{{ vehiculo.pesoKg }} kg</span>
-                    </p>
-                    <h3 class="vehiculo-card__title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
-                    <p class="vehiculo-card__summary">{{ vehiculo.resumen }}</p>
-                  </div>
-                </a>
-              </article>
+              <app-tarjeta-vehiculo [vehiculo]="vehiculo" [mostrarCategoria]="false" />
             </div>
           }
         </div>

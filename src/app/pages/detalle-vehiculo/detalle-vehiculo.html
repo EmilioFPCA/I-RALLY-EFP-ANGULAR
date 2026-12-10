@@ -1,66 +1,128 @@
-<section class="detalle" aria-label="Ficha técnica del vehículo">
+<section class="detalle" aria-label="Cuaderno de homologación del vehículo">
   <div class="detalle__container">
     @let coche = vehiculo();
-    <article class="detalle__layout">
-      <div class="detalle__nav">
-        <a class="detalle__back" routerLink="/catalogo">← Volver al catálogo</a>
-        @if (idSiguiente(); as siguiente) {
-          <a class="btn btn--outline" [routerLink]="['/catalogo', siguiente]">
-            Siguiente vehículo →
-          </a>
-        }
-      </div>
+    @let pos = posicion();
 
-      <figure class="detalle__media">
-        <img
-          class="detalle__img"
-          [src]="coche.imagen"
-          [alt]="coche.marca + ' ' + coche.modelo + ' del año ' + coche.anio"
-        />
-        <span class="detalle__dorsal">Dorsal #{{ coche.dorsal }}</span>
-      </figure>
+    <div class="detalle__topbar">
+      <a class="detalle__back" routerLink="/catalogo">← Volver al catálogo</a>
+      <span class="detalle__folio">
+        Expediente {{ pos.actual }} / {{ pos.total }} · Dorsal #{{ coche.dorsal }}
+      </span>
+    </div>
 
-      <div class="detalle__ficha">
-        <p class="detalle__eyebrow">{{ coche.categoria }} · {{ coche.decada }}</p>
-        <h1 class="detalle__title">{{ coche.marca }} {{ coche.modelo }}</h1>
-        <p class="detalle__summary">{{ coche.resumen }}</p>
+    <!-- Cuaderno de anillas (Roadbook / Ficha de Homologación) -->
+    <article class="cuaderno" [attr.data-vehiculo]="coche.id">
+      <div
+        class="cuaderno__spread"
+        [class.cuaderno__spread--pasando-sig]="direccionPaso() === 'siguiente'"
+        [class.cuaderno__spread--pasando-ant]="direccionPaso() === 'anterior'"
+      >
+        <!-- Página Izquierda: Fotografía de archivo e identificación -->
+        <div class="cuaderno__pagina cuaderno__pagina--izq">
+          <header class="cuaderno__cabecera">
+            <span class="cuaderno__codigo">FICHA DE HOMOLOGACIÓN</span>
+            <span class="cuaderno__ref">REF. CM-{{ coche.dorsal }}</span>
+          </header>
 
-        <dl class="specs">
-          <div class="specs__item">
-            <dt class="specs__term">Año</dt>
-            <dd class="specs__value">{{ coche.anio }}</dd>
-          </div>
-          <div class="specs__item">
-            <dt class="specs__term">Categoría</dt>
-            <dd class="specs__value">{{ coche.categoria }}</dd>
-          </div>
-          <div class="specs__item">
-            <dt class="specs__term">Potencia</dt>
-            <dd class="specs__value">{{ coche.potenciaCv }} CV</dd>
-          </div>
-          <div class="specs__item">
-            <dt class="specs__term">Motorización</dt>
-            <dd class="specs__value">{{ coche.cilindrada }}</dd>
-          </div>
-          <div class="specs__item">
-            <dt class="specs__term">Peso en orden</dt>
-            <dd class="specs__value">{{ coche.pesoKg }} kg</dd>
-          </div>
-          <div class="specs__item">
-            <dt class="specs__term">Dorsal oficial</dt>
-            <dd class="specs__value">#{{ coche.dorsal }}</dd>
-          </div>
-        </dl>
+          <figure class="cuaderno__foto-marco">
+            <img
+              class="cuaderno__img"
+              [src]="coche.imagen"
+              [alt]="coche.marca + ' ' + coche.modelo + ' del año ' + coche.anio"
+            />
+            <figcaption class="cuaderno__caption">
+              {{ coche.marca }} {{ coche.modelo }} · {{ coche.anio }} ({{ coche.categoria }})
+            </figcaption>
+          </figure>
 
-        <div class="detalle__cta">
-          <a class="btn btn--primary" routerLink="/inscripcion">Inscribir mi clásico</a>
+          <div class="cuaderno__identidad">
+            <p class="cuaderno__categoria">{{ coche.categoria }} · {{ coche.decada }}</p>
+            <h1 class="cuaderno__titulo">{{ coche.marca }} {{ coche.modelo }}</h1>
+            <p class="cuaderno__resumen">{{ coche.resumen }}</p>
+          </div>
+
+          <footer class="cuaderno__pie">
+            @if (idAnterior(); as anterior) {
+              <button
+                type="button"
+                class="cuaderno__pasar"
+                aria-label="Pasar al vehículo anterior del cuaderno"
+                (click)="pasarPagina('anterior', anterior)"
+              >
+                ← Anterior
+              </button>
+            }
+            <span class="cuaderno__num-pag">PÁG. {{ pos.actual * 2 - 1 }}</span>
+          </footer>
+        </div>
+
+        <!-- Espiral cromada de anillas -->
+        <div class="cuaderno__espiral" aria-hidden="true">
+          @for (anilla of anillas; track anilla) {
+            <span class="cuaderno__anilla"></span>
+          }
+        </div>
+
+        <!-- Página Derecha: Ficha técnica, historial y sello oficial -->
+        <div class="cuaderno__pagina cuaderno__pagina--der">
+          <header class="cuaderno__cabecera">
+            <span class="cuaderno__codigo">ESPECIFICACIONES TÉCNICAS</span>
+            <span class="cuaderno__sello">VERIFICADO · JARAMA</span>
+          </header>
+
+          <dl class="specs">
+            <div class="specs__row">
+              <dt class="specs__term">Año de fabricación</dt>
+              <dd class="specs__value">{{ coche.anio }}</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Categoría oficial</dt>
+              <dd class="specs__value">{{ coche.categoria }}</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Potencia declarada</dt>
+              <dd class="specs__value specs__value--destacado">{{ coche.potenciaCv }} CV</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Motorización</dt>
+              <dd class="specs__value">{{ coche.cilindrada }}</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Peso en orden de marcha</dt>
+              <dd class="specs__value">{{ coche.pesoKg }} kg</dd>
+            </div>
+            <div class="specs__row">
+              <dt class="specs__term">Dorsal asignado</dt>
+              <dd class="specs__value">#{{ coche.dorsal }}</dd>
+            </div>
+          </dl>
+
+          <section class="cuaderno__historial" aria-labelledby="titulo-historial">
+            <h2 id="titulo-historial" class="cuaderno__historial-title">
+              Historial Deportivo y Notas
+            </h2>
+            <p class="cuaderno__historial-text">{{ coche.historial }}</p>
+          </section>
+
+          <div class="cuaderno__cta">
+            <a class="btn btn--primary" routerLink="/inscripcion">Inscribir mi clásico</a>
+          </div>
+
+          <footer class="cuaderno__pie cuaderno__pie--der">
+            <span class="cuaderno__num-pag">PÁG. {{ pos.actual * 2 }}</span>
+            @if (idSiguiente(); as siguiente) {
+              <button
+                type="button"
+                class="cuaderno__pasar"
+                aria-label="Pasar al siguiente vehículo del cuaderno"
+                (click)="pasarPagina('siguiente', siguiente)"
+              >
+                Siguiente →
+              </button>
+            }
+          </footer>
         </div>
       </div>
-
-      <section class="detalle__historial" aria-labelledby="titulo-historial">
-        <h2 id="titulo-historial" class="detalle__historial-title">Historial y Notas Técnicas</h2>
-        <p class="detalle__historial-text">{{ coche.historial }}</p>
-      </section>
     </article>
   </div>
 </section>

@@ -1,10 +1,11 @@
 import { Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TarjetaVehiculo } from '../../components/tarjeta-vehiculo/tarjeta-vehiculo';
 import { Intro } from '../../services/intro';
 import { Vehiculos } from '../../services/vehiculos';
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, TarjetaVehiculo],
   selector: 'app-inicio',
   styleUrl: './inicio.scss',
   templateUrl: './inicio.html',

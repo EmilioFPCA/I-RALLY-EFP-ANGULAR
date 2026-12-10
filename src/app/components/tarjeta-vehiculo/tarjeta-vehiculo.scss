@@ -1,0 +1,126 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  display: flex;
+  height: 100%;
+}
+
+.tarjeta-vehiculo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 3px solid $color-primary;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-fast, box-shadow $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+    border-color: $color-primary;
+  }
+}
+
+.tarjeta-vehiculo__trigger {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring($color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.tarjeta-vehiculo__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: $color-dark;
+  overflow: hidden;
+}
+
+.tarjeta-vehiculo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tarjeta-vehiculo__dorsal {
+  position: absolute;
+  right: $space-xs;
+  bottom: $space-xs;
+  padding: 2px $space-xs;
+  background-color: $color-primary;
+  border: 1px solid rgba(242, 243, 245, 0.35);
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: $color-text-inverse;
+}
+
+.tarjeta-vehiculo__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $space-sm;
+  padding: $space-lg;
+}
+
+.tarjeta-vehiculo__categoria {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $color-primary;
+  text-align: center;
+}
+
+.tarjeta-vehiculo__title {
+  margin: 0;
+  font-size: $text-xl;
+  text-align: center;
+}
+
+.tarjeta-vehiculo__stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-xs;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tarjeta-vehiculo__stat {
+  padding: $space-2xs $space-xs;
+  background-color: $color-bg;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-text;
+
+  &--destacado {
+    background-color: $color-primary-soft;
+    border-color: $color-primary;
+    color: $color-primary;
+    font-weight: 600;
+  }
+}
+
+.tarjeta-vehiculo__summary {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}

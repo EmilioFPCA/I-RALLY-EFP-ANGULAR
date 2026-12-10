@@ -1,0 +1,33 @@
+@let coche = vehiculo();
+<article class="tarjeta-vehiculo">
+  <a
+    class="tarjeta-vehiculo__trigger"
+    [routerLink]="['/catalogo', coche.id]"
+    [attr.aria-label]="'Ver ficha técnica de ' + coche.marca + ' ' + coche.modelo"
+  >
+    <div class="tarjeta-vehiculo__media">
+      <img
+        class="tarjeta-vehiculo__img"
+        [src]="coche.imagen"
+        [alt]="coche.marca + ' ' + coche.modelo + ' del año ' + coche.anio"
+        loading="lazy"
+      />
+      <span class="tarjeta-vehiculo__dorsal">#{{ coche.dorsal }}</span>
+    </div>
+
+    <div class="tarjeta-vehiculo__body">
+      @if (mostrarCategoria()) {
+        <p class="tarjeta-vehiculo__categoria">{{ coche.categoria }}</p>
+      }
+      <h3 class="tarjeta-vehiculo__title">{{ coche.marca }} {{ coche.modelo }}</h3>
+      <ul class="tarjeta-vehiculo__stats" aria-label="Especificaciones principales">
+        <li class="tarjeta-vehiculo__stat">{{ coche.anio }}</li>
+        <li class="tarjeta-vehiculo__stat tarjeta-vehiculo__stat--destacado">
+          {{ coche.potenciaCv }} CV
+        </li>
+        <li class="tarjeta-vehiculo__stat">{{ coche.pesoKg }} kg</li>
+      </ul>
+      <p class="tarjeta-vehiculo__summary">{{ coche.resumen }}</p>
+    </div>
+  </a>
+</article>

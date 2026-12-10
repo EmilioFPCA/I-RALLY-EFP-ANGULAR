@@ -1,5 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject, input, signal } from '@angular/core';
+import { Router, RouterLink } from '@angular/router';
 import { Vehiculo } from '../../models/vehiculo';
 import { Vehiculos } from '../../services/vehiculos';
 
@@ -11,11 +11,38 @@ import { Vehiculos } from '../../services/vehiculos';
 })
 export class DetalleVehiculo {
   private readonly vehiculosService = inject(Vehiculos);
+  private readonly router = inject(Router);
 
   // Vehículo resuelto por vehiculoResolver e inyectado gracias a withComponentInputBinding()
   readonly vehiculo = input.required<Vehiculo>();
 
+  protected readonly anillas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  protected readonly direccionPaso = signal<'siguiente' | 'anterior' | null>(null);
+
+  protected readonly idAnterior = computed(() =>
+    this.vehiculosService.obtenerIdAnterior(this.vehiculo().id),
+  );
+
   protected readonly idSiguiente = computed(() =>
     this.vehiculosService.obtenerIdSiguiente(this.vehiculo().id),
   );
+
+  protected readonly posicion = computed(() =>
+    this.vehiculosService.obtenerPosicion(this.vehiculo().id),
+  );
+
+  protected pasarPagina(direccion: 'siguiente' | 'anterior', idDestino: number): void {
+    if (this.direccionPaso() !== null) {
+      return;
+    }
+
+    this.direccionPaso.set(direccion);
+
+    setTimeout(() => {
+      this.router.navigate(['/catalogo', idDestino]);
+      setTimeout(() => {
+        this.direccionPaso.set(null);
+      }, 60);
+    }, 260);
+  }
 }

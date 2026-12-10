@@ -74,4 +74,44 @@ export class Vehiculos {
     }
     return lista[(indice + 1) % lista.length].id;
   }
+
+  obtenerIdAnterior(idActual: number): number | undefined {
+    const lista = this._vehiculos();
+    if (lista.length === 0) {
+      return undefined;
+    }
+    const indice = lista.findIndex((vehiculo) => vehiculo.id === idActual);
+    if (indice === -1) {
+      return lista[0].id;
+    }
+    return lista[(indice - 1 + lista.length) % lista.length].id;
+  }
+
+  obtenerPosicion(idActual: number): { actual: number; total: number } {
+    const lista = this._vehiculos();
+    const indice = lista.findIndex((vehiculo) => vehiculo.id === idActual);
+    return {
+      actual: indice === -1 ? 1 : indice + 1,
+      total: lista.length || 1,
+    };
+  }
+
+  // Añade un vehículo inscrito de forma inmutable y devuelve el registro creado con su dorsal
+  registrarVehiculo(datos: Omit<Vehiculo, 'id' | 'dorsal' | 'decada' | 'destacado'>): Vehiculo {
+    const lista = this._vehiculos();
+    const nuevoId = lista.reduce((max, v) => Math.max(max, v.id), 0) + 1;
+    const numeroDorsal = String(40 + nuevoId).padStart(2, '0');
+    const decada = `${Math.floor(datos.anio / 10) * 10}s`;
+
+    const nuevoVehiculo: Vehiculo = {
+      ...datos,
+      id: nuevoId,
+      dorsal: numeroDorsal,
+      decada,
+      destacado: false,
+    };
+
+    this._vehiculos.update((actual) => [nuevoVehiculo, ...actual]);
+    return nuevoVehiculo;
+  }
 }
