@@ -1,0 +1,479 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.inicio {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'hero'
+    'destacados'
+    'ubicacion';
+}
+
+// --------------------------------------------------------------------------
+// Bloque 1: Hero con bucle visual e intro inicial (3s con barrido suave)
+// --------------------------------------------------------------------------
+.hero {
+  grid-area: hero;
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 76vh;
+  min-height: 520px;
+  background-color: $color-dark;
+  color: $color-text-inverse;
+  overflow: hidden;
+  transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  &--intro {
+    height: 100dvh;
+  }
+}
+
+.hero__media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(20, 18, 19, 0.5) 0%,
+    rgba(125, 25, 40, 0.55) 58%,
+    rgba(20, 18, 19, 0.9) 100%
+  );
+  transition: opacity 900ms ease;
+}
+
+.hero--intro .hero__overlay {
+  opacity: 0.35;
+}
+
+.hero__content {
+  @include container;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: $space-md;
+  padding-block: $space-3xl;
+  max-width: 780px;
+  text-align: left;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 750ms ease 220ms, transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+}
+
+.hero--intro .hero__content {
+  opacity: 0;
+  transform: translateY(28px);
+  pointer-events: none;
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.hero__eyebrow {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-accent-light;
+}
+
+.hero__title {
+  margin: 0;
+  font-size: $text-3xl;
+  color: $color-text-inverse;
+
+  @include tablet {
+    font-size: $text-4xl;
+  }
+
+  @include desktop {
+    font-size: $text-5xl;
+  }
+}
+
+.hero__subtitle {
+  margin: 0;
+  max-width: 58ch;
+  font-size: $text-base;
+  color: $color-text-inverse-muted;
+
+  @include tablet {
+    font-size: $text-lg;
+  }
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-sm;
+  margin-top: $space-sm;
+}
+
+// --------------------------------------------------------------------------
+// Bloque 2: Vehículos Destacados
+// --------------------------------------------------------------------------
+.destacados {
+  grid-area: destacados;
+  padding-block: $space-3xl;
+}
+
+.destacados__container {
+  @include container;
+  display: grid;
+  gap: $space-xl;
+}
+
+.destacados__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-md;
+
+  @include tablet {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.destacados__eyebrow,
+.ubicacion__eyebrow {
+  margin: 0 0 $space-2xs;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.destacados__title,
+.ubicacion__title {
+  margin: 0;
+  font-size: $text-2xl;
+
+  @include tablet {
+    font-size: $text-3xl;
+  }
+}
+
+.destacados__status {
+  padding: $space-lg;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  color: $color-text-muted;
+
+  &--error {
+    border-color: $color-error;
+    color: $color-error;
+  }
+}
+
+.destacados__grid {
+  display: grid;
+  gap: $space-lg;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'v1'
+    'v2'
+    'v3'
+    'v4';
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-areas:
+      'v1 v2'
+      'v3 v4';
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-areas: 'v1 v2 v3 v4';
+  }
+}
+
+.destacado-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+
+  &--slot-1 {
+    grid-area: v1;
+  }
+
+  &--slot-2 {
+    grid-area: v2;
+  }
+
+  &--slot-3 {
+    grid-area: v3;
+  }
+
+  &--slot-4 {
+    grid-area: v4;
+  }
+}
+
+.destacado-grupo__categoria {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-xs;
+  padding: $space-xs $space-sm;
+  background: linear-gradient(135deg, #e7e9ec 0%, #c9cdd2 100%);
+  border: 1px solid $color-chrome;
+  border-left: 4px solid $color-primary;
+  border-radius: $radius-sm;
+  color: $color-text;
+  font-family: $font-display;
+  font-size: $text-base;
+  font-weight: 600;
+  transition: background $transition-fast, color $transition-fast, border-color $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    background: $color-primary;
+    border-color: $color-primary;
+    color: $color-text-inverse;
+    transform: translateX(2px);
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-primary);
+  }
+}
+
+.destacado-grupo__categoria-flecha {
+  font-family: $font-mono;
+  color: $color-primary;
+  transition: color $transition-fast;
+}
+
+.destacado-grupo__categoria:hover .destacado-grupo__categoria-flecha {
+  color: $color-text-inverse;
+}
+
+.vehiculo-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 3px solid $color-primary;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+  transition: transform $transition-fast, box-shadow $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: $shadow-md;
+    border-color: $color-primary;
+  }
+}
+
+.vehiculo-card__trigger {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  cursor: pointer;
+
+  &:focus-visible {
+    @include focus-ring($color-primary);
+    outline-offset: -2px;
+  }
+}
+
+.vehiculo-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: $color-dark;
+  overflow: hidden;
+}
+
+.vehiculo-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vehiculo-card__badge {
+  position: absolute;
+  top: $space-sm;
+  left: $space-sm;
+  padding: $space-2xs $space-sm;
+  background-color: $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  color: $color-text-inverse;
+}
+
+.vehiculo-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: $space-xs;
+  padding: $space-lg;
+}
+
+.vehiculo-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-primary;
+}
+
+.vehiculo-card__title {
+  margin: 0;
+  font-size: $text-xl;
+}
+
+.vehiculo-card__summary {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+// --------------------------------------------------------------------------
+// Bloque 3: Punto de Encuentro y Mapa (Circuito del Jarama)
+// --------------------------------------------------------------------------
+.ubicacion {
+  grid-area: ubicacion;
+  background-color: $color-surface;
+  border-top: 1px solid $color-chrome;
+  padding-block: $space-3xl;
+}
+
+.ubicacion__container {
+  @include container;
+}
+
+.ubicacion__grid {
+  display: grid;
+  gap: $space-xl;
+  align-items: center;
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    'info'
+    'mapa';
+
+  @include tablet {
+    grid-template-columns: 1fr 1.25fr;
+    grid-template-areas: 'info mapa';
+  }
+}
+
+.ubicacion__info {
+  grid-area: info;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-md;
+}
+
+.ubicacion__text {
+  margin: 0;
+  color: $color-text-muted;
+}
+
+.ubicacion__details {
+  margin: 0;
+  display: grid;
+  gap: $space-sm;
+  width: 100%;
+  padding: $space-md;
+  background-color: $color-bg;
+  border-left: 3px solid $color-primary;
+  border-radius: $radius-sm;
+}
+
+.ubicacion__detail {
+  display: grid;
+  gap: $space-2xs;
+}
+
+.ubicacion__term {
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-accent;
+}
+
+.ubicacion__desc {
+  margin: 0;
+  font-size: $text-sm;
+  color: $color-text;
+
+  &--mono {
+    font-family: $font-mono;
+  }
+}
+
+.ubicacion__map-wrapper {
+  grid-area: mapa;
+  width: 100%;
+  min-height: 320px;
+  border: 1px solid $color-chrome;
+  border-radius: $radius-md;
+  overflow: hidden;
+  box-shadow: $shadow-sm;
+
+  @include tablet {
+    min-height: 380px;
+  }
+}
+
+.ubicacion__map {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  border: 0;
+
+  @include tablet {
+    min-height: 380px;
+  }
+}
+
+.inicio__debug-btn {
+  position: fixed;
+  right: $space-md;
+  bottom: $space-md;
+  z-index: 40;
+  padding: $space-xs $space-sm;
+  background-color: rgba(20, 18, 19, 0.88);
+  border: 1px dashed $color-accent-light;
+  border-radius: $radius-sm;
+  color: $color-text-inverse;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  cursor: pointer;
+  box-shadow: $shadow-md;
+  transition: background-color $transition-fast, border-color $transition-fast;
+
+  &:hover {
+    background-color: $color-primary;
+    border-color: $color-text-inverse;
+  }
+
+  &:focus-visible {
+    @include focus-ring($color-accent-light);
+  }
+}

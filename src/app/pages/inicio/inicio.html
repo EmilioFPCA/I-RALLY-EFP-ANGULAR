@@ -1,0 +1,153 @@
+<div class="inicio">
+  <section
+    class="hero"
+    [class.hero--intro]="introActiva()"
+    aria-label="Presentación del I Rally Classic Motor"
+  >
+    <video
+      class="hero__media"
+      src="hero.mp4"
+      autoplay
+      loop
+      muted
+      [muted]="true"
+      playsinline
+      preload="auto"
+      disablePictureInPicture
+      tabindex="-1"
+      aria-hidden="true"
+    ></video>
+    <div class="hero__overlay" aria-hidden="true"></div>
+
+    <div class="hero__content" [attr.aria-hidden]="introActiva() ? 'true' : null">
+      <p class="hero__eyebrow">I Edición · Circuito del Jarama · Sierra Norte de Madrid</p>
+      <h1 class="hero__title">I Rally &amp; Concentración Histórica Classic Motor</h1>
+      <p class="hero__subtitle">
+        Elegancia atemporal y precisión en pruebas de regularidad. Una jornada dedicada a los
+        grandes iconos del automovilismo clásico con salida y meta en el trazado del Jarama.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" routerLink="/catalogo">Explorar catálogo</a>
+        <a class="btn btn--outline-light" routerLink="/inscripcion">Inscribir vehículo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="destacados" aria-labelledby="titulo-destacados">
+    <div class="destacados__container">
+      <div class="destacados__header">
+        <div>
+          <p class="destacados__eyebrow">Parque Cerrado</p>
+          <h2 id="titulo-destacados" class="destacados__title">Vehículos Destacados</h2>
+        </div>
+        <a class="btn btn--outline" routerLink="/catalogo">Ver catálogo completo</a>
+      </div>
+
+      @if (cargando()) {
+        <p class="destacados__status">Cargando vehículos destacados...</p>
+      } @else if (error()) {
+        <p class="destacados__status destacados__status--error">{{ error() }}</p>
+      } @else {
+        <div class="destacados__grid">
+          @for (vehiculo of destacados(); track vehiculo.id; let i = $index) {
+            <div [class]="'destacado-grupo destacado-grupo--slot-' + (i + 1)">
+              <a
+                class="destacado-grupo__categoria"
+                routerLink="/catalogo"
+                [queryParams]="{ categoria: vehiculo.categoria }"
+                [attr.aria-label]="'Filtrar catálogo por categoría ' + vehiculo.categoria"
+              >
+                <span class="destacado-grupo__categoria-texto">{{ vehiculo.categoria }}</span>
+                <span class="destacado-grupo__categoria-flecha" aria-hidden="true">→</span>
+              </a>
+
+              <article class="vehiculo-card">
+                <a
+                  class="vehiculo-card__trigger"
+                  [routerLink]="['/catalogo', vehiculo.id]"
+                  [attr.aria-label]="'Ver ficha técnica de ' + vehiculo.marca + ' ' + vehiculo.modelo"
+                >
+                  <div class="vehiculo-card__media">
+                    <img
+                      class="vehiculo-card__img"
+                      [src]="vehiculo.imagen"
+                      [alt]="vehiculo.marca + ' ' + vehiculo.modelo + ' del año ' + vehiculo.anio"
+                      loading="lazy"
+                    />
+                    <span class="vehiculo-card__badge">#{{ vehiculo.dorsal }}</span>
+                  </div>
+                  <div class="vehiculo-card__body">
+                    <p class="vehiculo-card__meta">
+                      <span>{{ vehiculo.anio }}</span>
+                      <span>·</span>
+                      <span>{{ vehiculo.potenciaCv }} CV</span>
+                      <span>·</span>
+                      <span>{{ vehiculo.pesoKg }} kg</span>
+                    </p>
+                    <h3 class="vehiculo-card__title">{{ vehiculo.marca }} {{ vehiculo.modelo }}</h3>
+                    <p class="vehiculo-card__summary">{{ vehiculo.resumen }}</p>
+                  </div>
+                </a>
+              </article>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="ubicacion" aria-labelledby="titulo-ubicacion">
+    <div class="ubicacion__container">
+      <div class="ubicacion__grid">
+        <div class="ubicacion__info">
+          <p class="ubicacion__eyebrow">Punto de Encuentro</p>
+          <h2 id="titulo-ubicacion" class="ubicacion__title">
+            Circuito de Madrid Jarama – RACE
+          </h2>
+          <p class="ubicacion__text">
+            El Paddock principal del histórico trazado madrileño acogerá la concentración matinal,
+            las verificaciones técnicas y la salida oficial hacia los tramos de regularidad de la
+            Sierra Norte.
+          </p>
+          <dl class="ubicacion__details">
+            <div class="ubicacion__detail">
+              <dt class="ubicacion__term">Salida de participantes</dt>
+              <dd class="ubicacion__desc ubicacion__desc--mono">
+                08:30 h · Plaza de la Constitución, Algete (Madrid)
+              </dd>
+            </div>
+            <div class="ubicacion__detail">
+              <dt class="ubicacion__term">Sede Oficial, Meta y Trofeos</dt>
+              <dd class="ubicacion__desc">
+                Circuito de Madrid Jarama – RACE · Autovía A-1, km 28, San Sebastián de los Reyes
+              </dd>
+            </div>
+          </dl>
+          <a class="btn btn--primary" routerLink="/itinerario">Consultar itinerario oficial</a>
+        </div>
+
+        <div class="ubicacion__map-wrapper">
+          <iframe
+            class="ubicacion__map"
+            title="Mapa de Google Maps del Circuito de Madrid Jarama – RACE"
+            src="https://maps.google.com/maps?q=Circuito%20de%20Madrid%20Jarama%20-%20RACE&amp;t=&amp;z=14&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  @if (!introActiva()) {
+    <button
+      type="button"
+      class="inicio__debug-btn"
+      title="Borra sessionStorage y repite la intro inicial de 3 segundos"
+      (click)="repetirIntroDebug()"
+    >
+      ↻ Repetir intro (Debug)
+    </button>
+  }
+</div>
