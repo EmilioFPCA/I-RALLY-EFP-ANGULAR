@@ -1,17 +1,15 @@
-<section class="guia" aria-labelledby="titulo-guia">
+<section class="guia">
   <div class="guia__layout">
-    <header class="guia__header">
-      <p class="guia__eyebrow">Sistema de Diseño · Tokens de _variables.scss</p>
-      <h1 id="titulo-guia" class="guia__title">Guía de Estilo Interactiva</h1>
-      <p class="guia__subtitle">
-        Documentación viva de la identidad visual del I Rally &amp; Concentración Histórica Classic
-        Motor: paleta cromática, jerarquía tipográfica, espaciados, botones en todos sus estados y
-        componentes base. Pulsa cualquier color para copiar su código hexadecimal.
-      </p>
-    </header>
+    <app-cabecera-pagina
+      class="guia__header"
+      tituloId="titulo-guia"
+      eyebrow="Sistema de Diseño · Tokens de _variables.scss"
+      titulo="Guía de Estilo Interactiva"
+      subtitulo="Documentación viva de la identidad visual del I Rally & Concentración Histórica Classic Motor: paleta cromática, jerarquía tipográfica, espaciados, botones en todos sus estados y componentes base. Pulsa cualquier color para copiar su código hexadecimal."
+    />
 
     <!-- 1. Paleta cromática -->
-    <section class="guia-bloque guia__colores" aria-labelledby="sec-colores">
+    <section class="guia-bloque guia__colores">
       <div class="guia-bloque__header">
         <h2 id="sec-colores" class="guia-bloque__title">1. Paleta Cromática</h2>
         <span class="guia-bloque__tag">Click para copiar HEX</span>
@@ -22,7 +20,6 @@
           <button
             type="button"
             class="swatch"
-            [attr.aria-label]="'Copiar color ' + color.nombre + ' ' + color.hex"
             (click)="copiarHex(color.hex)"
           >
             <div
@@ -45,7 +42,7 @@
     </section>
 
     <!-- 2. Jerarquía tipográfica -->
-    <section class="guia-bloque guia__tipografia" aria-labelledby="sec-tipografia">
+    <section class="guia-bloque guia__tipografia">
       <div class="guia-bloque__header">
         <h2 id="sec-tipografia" class="guia-bloque__title">2. Jerarquía Tipográfica</h2>
         <span class="guia-bloque__tag">Playfair · Inter · IBM Plex Mono</span>
@@ -86,7 +83,7 @@
     </section>
 
     <!-- 3. Espaciados y Breakpoints -->
-    <section class="guia-bloque guia__espaciados" aria-labelledby="sec-espaciados">
+    <section class="guia-bloque guia__espaciados">
       <div class="guia-bloque__header">
         <h2 id="sec-espaciados" class="guia-bloque__title">3. Espaciados y Breakpoints</h2>
         <span class="guia-bloque__tag">Mobile-First · CSS Grid</span>
@@ -124,7 +121,7 @@
     </section>
 
     <!-- 4. Botones en todos sus estados -->
-    <section class="guia-bloque guia__botones" aria-labelledby="sec-botones">
+    <section class="guia-bloque guia__botones">
       <div class="guia-bloque__header">
         <h2 id="sec-botones" class="guia-bloque__title">4. Botones en Todos sus Estados</h2>
         <span class="guia-bloque__tag">Default · Hover · Focus · Disabled</span>
@@ -168,7 +165,7 @@
     </section>
 
     <!-- 5. Componentes Base -->
-    <section class="guia-bloque guia__componentes" aria-labelledby="sec-componentes">
+    <section class="guia-bloque guia__componentes">
       <div class="guia-bloque__header">
         <h2 id="sec-componentes" class="guia-bloque__title">5. Componentes Base</h2>
         <span class="guia-bloque__tag">Badges · Inputs · Tarjeta · Accesibilidad</span>

@@ -10,7 +10,7 @@
   background-color: $color-dark;
   color: $color-text-inverse;
   border-bottom: 3px solid $color-primary;
-  transition: transform 850ms cubic-bezier(0.22, 1, 0.36, 1), opacity 750ms ease;
+  transition: transform $anim-header cubic-bezier(0.22, 1, 0.36, 1), opacity $anim-hero-contenido ease;
 
   &--oculto {
     opacity: 0;

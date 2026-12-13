@@ -1,4 +1,5 @@
 import { Component, signal } from '@angular/core';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 
 interface ColorToken {
   nombre: string;
@@ -15,7 +16,7 @@ interface EspacioToken {
 }
 
 @Component({
-  imports: [],
+  imports: [CabeceraPagina],
   selector: 'app-guia-estilo',
   styleUrl: './guia-estilo.scss',
   templateUrl: './guia-estilo.html',

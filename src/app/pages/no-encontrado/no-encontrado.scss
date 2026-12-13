@@ -1,0 +1,50 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.error-page {
+  @include container;
+  display: grid;
+  place-items: center;
+  min-height: 62vh;
+  padding-block: $space-3xl;
+}
+
+.error-card {
+  display: grid;
+  gap: $space-md;
+  max-width: 560px;
+  padding: $space-2xl $space-xl;
+  background-color: $color-surface;
+  border: 1px solid $color-chrome;
+  border-top: 5px solid $color-primary;
+  border-radius: $radius-md;
+  text-align: center;
+  box-shadow: $shadow-md;
+}
+
+.error-card__code {
+  margin: 0;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: $color-primary;
+}
+
+.error-card__title {
+  margin: 0;
+  font-size: $text-3xl;
+}
+
+.error-card__text {
+  margin: 0;
+  color: $color-text-muted;
+}
+
+.error-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-sm;
+  margin-top: $space-sm;
+}

@@ -1,6 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { CategoriaVehiculo, Vehiculo } from '../../models/vehiculo';
 import { Vehiculos } from '../../services/vehiculos';
 
@@ -8,7 +9,7 @@ const MAX_TAMANO_IMAGEN_BYTES = 5 * 1024 * 1024; // 5 MB
 const TIPOS_IMAGEN_PERMITIDOS = ['image/jpeg', 'image/png', 'image/webp'];
 
 @Component({
-  imports: [ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink, CabeceraPagina],
   selector: 'app-inscripcion',
   styleUrl: './inscripcion.scss',
   templateUrl: './inscripcion.html',
@@ -30,6 +31,11 @@ export class Inscripcion {
   protected readonly errorImagen = signal<string | null>(null);
   protected readonly vehiculoInscrito = signal<Vehiculo | null>(null);
   protected readonly nombreParticipanteInscrito = signal<string>('');
+  protected readonly fechaHoy = new Intl.DateTimeFormat('es-ES', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }).format(new Date());
 
   protected readonly formulario = this.fb.nonNullable.group({
     // Datos del participante

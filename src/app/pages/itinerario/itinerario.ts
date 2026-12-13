@@ -10,10 +10,11 @@ import {
   viewChild,
 } from '@angular/core';
 import * as L from 'leaflet';
+import { CabeceraPagina } from '../../components/cabecera-pagina/cabecera-pagina';
 import { Etapa } from '../../models/etapa';
 
 @Component({
-  imports: [],
+  imports: [CabeceraPagina],
   selector: 'app-itinerario',
   styleUrl: './itinerario.scss',
   templateUrl: './itinerario.html',

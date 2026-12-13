@@ -1,12 +1,13 @@
 import { DOCUMENT } from '@angular/common';
 import { Service, inject, signal } from '@angular/core';
+import { Animaciones } from './animaciones';
 
 const CLAVE_INTRO_VISTA = 'irally_intro_vista';
-const DURACION_INTRO_MS = 3000;
 
 @Service()
 export class Intro {
   private readonly document = inject(DOCUMENT);
+  private readonly animaciones = inject(Animaciones);
   private temporizador: ReturnType<typeof setTimeout> | null = null;
 
   private readonly _introActiva = signal<boolean>(false);
@@ -27,7 +28,7 @@ export class Intro {
 
     this.temporizador = setTimeout(() => {
       this.finalizar();
-    }, DURACION_INTRO_MS);
+    }, this.animaciones.introDuracionMs);
   }
 
   reiniciarDemo(): void {
@@ -39,7 +40,7 @@ export class Intro {
 
     this.temporizador = setTimeout(() => {
       this.finalizar();
-    }, DURACION_INTRO_MS);
+    }, this.animaciones.introDuracionMs);
   }
 
   finalizar(): void {

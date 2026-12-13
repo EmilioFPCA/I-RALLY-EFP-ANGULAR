@@ -1,16 +1,14 @@
-<section class="inscripcion" aria-labelledby="titulo-inscripcion">
+<section class="inscripcion">
   <div class="inscripcion__layout">
-    <header class="inscripcion__header">
-      <p class="inscripcion__eyebrow">Registro Oficial · Plazas Limitadas</p>
-      <h1 id="titulo-inscripcion" class="inscripcion__title">Inscripción de Participantes</h1>
-      <p class="inscripcion__subtitle">
-        Completa los datos del piloto y de tu automóvil clásico para reservar dorsal en el I Rally
-        &amp; Concentración Histórica Classic Motor. Puedes subir una fotografía real de tu coche
-        para mostrarla en el catálogo oficial.
-      </p>
-    </header>
+    <app-cabecera-pagina
+      class="inscripcion__header"
+      tituloId="titulo-inscripcion"
+      eyebrow="Registro Oficial · Plazas Limitadas"
+      titulo="Inscripción de Participantes"
+      subtitulo="Completa los datos del piloto y de tu automóvil clásico para reservar dorsal en el I Rally & Concentración Histórica Classic Motor. Puedes subir una fotografía real de tu coche para mostrarla en el catálogo oficial."
+    />
 
-    <aside class="inscripcion__info" aria-label="Requisitos de admisión">
+    <aside class="inscripcion__info">
       <div class="info-card">
         <h2 class="info-card__title">Requisitos de Admisión</h2>
         <ul class="info-card__list">
@@ -65,6 +63,15 @@
           (ngSubmit)="enviarInscripcion()"
           novalidate
         >
+          <div class="folio-head">
+            <div class="folio-head__info">
+              <span class="folio-head__club">Classic Motor Club · Madrid</span>
+              <h2 class="folio-head__title">Hoja Oficial de Inscripción</h2>
+              <span class="folio-head__sub">I Rally &amp; Concentración Histórica · Jarama 2026</span>
+            </div>
+            <span class="folio-head__sello" aria-hidden="true">DOC. OFICIAL · 2026</span>
+          </div>
+
           <fieldset class="form-section">
             <legend class="form-section__title">1. Datos del Participante</legend>
 
@@ -350,7 +357,9 @@
             </div>
           </fieldset>
 
-          <div class="form-consent">
+          <section class="firma">
+            <h3 id="titulo-firma" class="firma__heading">3. Declaración y Firma del Solicitante</h3>
+
             <label class="form-consent__label" for="campo-reglamento">
               <input
                 id="campo-reglamento"
@@ -360,18 +369,33 @@
                 [attr.aria-invalid]="campoInvalido('aceptaReglamento')"
               />
               <span>
-                Acepto el reglamento oficial del I Rally Classic Motor y confirmo que el vehículo
-                dispone de documentación y seguro en vigor. *
+                Declaro aceptar el reglamento oficial del I Rally Classic Motor y confirmo que el
+                vehículo dispone de documentación, ITV y seguro en vigor. *
               </span>
             </label>
             @if (campoInvalido('aceptaReglamento')) {
-              <p class="form-field__error">Debes aceptar el reglamento para completar el registro.</p>
+              <p class="form-field__error">Debes aceptar el reglamento para firmar la inscripción.</p>
             }
-          </div>
 
-          <div class="form-actions">
-            <button type="submit" class="btn btn--primary">Confirmar inscripción</button>
-          </div>
+            <div class="firma__zona">
+              <div class="firma__caja">
+                <p
+                  class="firma__rubrica"
+                  [class.firma__rubrica--placeholder]="!formulario.controls.nombre.value.trim()"
+                >
+                  {{ formulario.controls.nombre.value.trim() || 'Tu firma aparecerá aquí...' }}
+                </p>
+                <span class="firma__linea">Firma del piloto / solicitante</span>
+              </div>
+
+              <div class="firma__fecha">
+                <span class="firma__lugar">En Madrid, a {{ fechaHoy }}</span>
+                <button type="submit" class="btn btn--primary firma__btn">
+                  Firmar y confirmar inscripción
+                </button>
+              </div>
+            </div>
+          </section>
         </form>
       }
     </div>

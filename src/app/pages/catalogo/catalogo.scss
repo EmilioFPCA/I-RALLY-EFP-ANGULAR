@@ -26,33 +26,6 @@
 
 .catalogo__header {
   grid-area: cabecera;
-  padding-bottom: $space-lg;
-  border-bottom: 2px solid $color-primary;
-}
-
-.catalogo__eyebrow {
-  margin: 0 0 $space-2xs;
-  font-family: $font-mono;
-  font-size: $text-xs;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $color-primary;
-}
-
-.catalogo__title {
-  margin: 0 0 $space-xs;
-  font-size: $text-3xl;
-
-  @include desktop {
-    font-size: $text-4xl;
-  }
-}
-
-.catalogo__subtitle {
-  margin: 0;
-  max-width: 66ch;
-  color: $color-text-muted;
 }
 
 // --------------------------------------------------------------------------

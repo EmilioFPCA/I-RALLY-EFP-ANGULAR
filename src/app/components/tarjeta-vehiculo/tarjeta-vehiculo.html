@@ -3,7 +3,6 @@
   <a
     class="tarjeta-vehiculo__trigger"
     [routerLink]="['/catalogo', coche.id]"
-    [attr.aria-label]="'Ver ficha técnica de ' + coche.marca + ' ' + coche.modelo"
   >
     <div class="tarjeta-vehiculo__media">
       <img
@@ -20,7 +19,7 @@
         <p class="tarjeta-vehiculo__categoria">{{ coche.categoria }}</p>
       }
       <h3 class="tarjeta-vehiculo__title">{{ coche.marca }} {{ coche.modelo }}</h3>
-      <ul class="tarjeta-vehiculo__stats" aria-label="Especificaciones principales">
+      <ul class="tarjeta-vehiculo__stats">
         <li class="tarjeta-vehiculo__stat">{{ coche.anio }}</li>
         <li class="tarjeta-vehiculo__stat tarjeta-vehiculo__stat--destacado">
           {{ coche.potenciaCv }} CV

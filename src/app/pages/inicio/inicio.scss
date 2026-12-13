@@ -23,7 +23,7 @@
   background-color: $color-dark;
   color: $color-text-inverse;
   overflow: hidden;
-  transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: height $anim-hero-altura cubic-bezier(0.22, 1, 0.36, 1);
 
   &--intro {
     height: 100dvh;
@@ -49,7 +49,7 @@
     rgba(125, 25, 40, 0.55) 58%,
     rgba(20, 18, 19, 0.9) 100%
   );
-  transition: opacity 900ms ease;
+  transition: opacity $anim-hero-overlay ease;
 }
 
 .hero--intro .hero__overlay {
@@ -67,14 +67,15 @@
   text-align: left;
   opacity: 1;
   transform: translateY(0);
-  transition: opacity 750ms ease 220ms, transform 850ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+  transition: opacity $anim-hero-contenido ease 220ms,
+    transform $anim-hero-desplazamiento cubic-bezier(0.22, 1, 0.36, 1) 180ms;
 }
 
 .hero--intro .hero__content {
   opacity: 0;
   transform: translateY(28px);
   pointer-events: none;
-  transition: opacity 200ms ease, transform 200ms ease;
+  transition: opacity $anim-hero-salida ease, transform $anim-hero-salida ease;
 }
 
 .hero__eyebrow {
@@ -145,8 +146,7 @@
   }
 }
 
-.destacados__eyebrow,
-.ubicacion__eyebrow {
+.destacados__eyebrow {
   margin: 0 0 $space-2xs;
   font-family: $font-mono;
   font-size: $text-xs;
@@ -156,8 +156,7 @@
   color: $color-primary;
 }
 
-.destacados__title,
-.ubicacion__title {
+.destacados__title {
   margin: 0;
   font-size: $text-2xl;
 
@@ -298,6 +297,25 @@
   flex-direction: column;
   align-items: flex-start;
   gap: $space-md;
+}
+
+.ubicacion__eyebrow {
+  margin: 0 0 $space-2xs;
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.ubicacion__title {
+  margin: 0;
+  font-size: $text-2xl;
+
+  @include tablet {
+    font-size: $text-3xl;
+  }
 }
 
 .ubicacion__text {

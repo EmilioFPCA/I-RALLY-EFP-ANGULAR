@@ -1,16 +1,14 @@
-<section class="itinerario" aria-labelledby="titulo-itinerario">
+<section class="itinerario">
   <div class="itinerario__layout">
-    <header class="itinerario__header">
-      <p class="itinerario__eyebrow">Programa Oficial · Alrededores del Jarama &amp; Sierra Norte</p>
-      <h1 id="titulo-itinerario" class="itinerario__title">Itinerario y Mapa de Etapas</h1>
-      <p class="itinerario__subtitle">
-        Recorrido real por las carreteras del norte de Madrid con llegada, vuelta de honor y
-        entrega de trofeos en el <strong>Circuito de Madrid Jarama – RACE</strong>. Pulsa cualquier
-        marcador del mapa o etapa del cronograma para seguir el recorrido.
-      </p>
-    </header>
+    <app-cabecera-pagina
+      class="itinerario__header"
+      tituloId="titulo-itinerario"
+      eyebrow="Programa Oficial · Alrededores del Jarama & Sierra Norte"
+      titulo="Itinerario y Mapa de Etapas"
+      subtitulo="Recorrido real por las carreteras del norte de Madrid con llegada, vuelta de honor y entrega de trofeos en el Circuito de Madrid Jarama – RACE. Pulsa cualquier marcador del mapa o etapa del cronograma para seguir el recorrido."
+    />
 
-    <div class="itinerario__resumen" aria-label="Resumen técnico de la ruta">
+    <div class="itinerario__resumen">
       <article class="metrica">
         <span class="metrica__label">Recorrido total</span>
         <strong class="metrica__value">{{ distanciaTotal() }} km</strong>
@@ -34,7 +32,7 @@
     } @else if (error()) {
       <p class="itinerario__status itinerario__status--error">{{ error() }}</p>
     } @else {
-      <section class="itinerario__cronograma" aria-labelledby="titulo-cronograma">
+      <section class="itinerario__cronograma">
         <div class="cronograma-card">
           <div class="cronograma-card__header">
             <div>
@@ -75,7 +73,7 @@
         </div>
       </section>
 
-      <aside class="itinerario__mapa" aria-labelledby="titulo-mapa-ruta">
+      <aside class="itinerario__mapa">
         <div class="mapa-card">
           <div class="mapa-card__header">
             <div>
@@ -98,7 +96,6 @@
             #mapaRef
             class="mapa-canvas"
             role="region"
-            aria-label="Mapa interactivo de OpenStreetMap con las etapas del rally hasta el Circuito del Jarama"
           ></div>
 
           @if (etapaActiva(); as activa) {

@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { Inicio } from './pages/inicio/inicio';
+import { NoEncontrado } from './pages/no-encontrado/no-encontrado';
 import { vehiculoResolver } from './resolvers/vehiculo-resolver';
 
 export const routes: Routes = [
@@ -36,6 +37,10 @@ export const routes: Routes = [
     title: 'Guía de Estilo · I Rally Classic Motor',
     loadComponent: () => import('./pages/guia-estilo/guia-estilo').then((m) => m.GuiaEstilo),
   },
-  // Próxima ruta: no-encontrado
-  { path: '**', redirectTo: 'inicio' },
+  // Siempre la última ruta
+  {
+    path: '**',
+    title: 'No encontrada · I Rally Classic Motor',
+    component: NoEncontrado,
+  },
 ];

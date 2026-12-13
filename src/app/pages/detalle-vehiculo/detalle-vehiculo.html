@@ -1,4 +1,4 @@
-<section class="detalle" aria-label="Cuaderno de homologación del vehículo">
+<section class="detalle">
   <div class="detalle__container">
     @let coche = vehiculo();
     @let pos = posicion();
@@ -11,7 +11,11 @@
     </div>
 
     <!-- Cuaderno de anillas (Roadbook / Ficha de Homologación) -->
-    <article class="cuaderno" [attr.data-vehiculo]="coche.id">
+    <article
+      class="cuaderno"
+      [attr.data-vehiculo]="coche.id"
+      [style.--cuaderno-duracion.ms]="duracionPasoMs"
+    >
       <div
         class="cuaderno__spread"
         [class.cuaderno__spread--pasando-sig]="direccionPaso() === 'siguiente'"
@@ -46,7 +50,6 @@
               <button
                 type="button"
                 class="cuaderno__pasar"
-                aria-label="Pasar al vehículo anterior del cuaderno"
                 (click)="pasarPagina('anterior', anterior)"
               >
                 ← Anterior
@@ -97,7 +100,7 @@
             </div>
           </dl>
 
-          <section class="cuaderno__historial" aria-labelledby="titulo-historial">
+          <section class="cuaderno__historial">
             <h2 id="titulo-historial" class="cuaderno__historial-title">
               Historial Deportivo y Notas
             </h2>
@@ -114,7 +117,6 @@
               <button
                 type="button"
                 class="cuaderno__pasar"
-                aria-label="Pasar al siguiente vehículo del cuaderno"
                 (click)="pasarPagina('siguiente', siguiente)"
               >
                 Siguiente →

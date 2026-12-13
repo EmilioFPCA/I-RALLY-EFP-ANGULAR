@@ -3,7 +3,6 @@
     <a
       class="header__brand"
       routerLink="/inicio"
-      aria-label="I Rally Classic Motor — Ir a inicio"
       (click)="cerrarMenu()"
     >
       <img
@@ -21,7 +20,6 @@
       class="header__toggle"
       [attr.aria-expanded]="menuAbierto()"
       aria-controls="nav-principal"
-      aria-label="Abrir o cerrar menú de navegación"
       (click)="alternarMenu()"
     >
       <span class="header__toggle-bar"></span>
@@ -33,7 +31,6 @@
       id="nav-principal"
       class="header__nav"
       [class.header__nav--abierto]="menuAbierto()"
-      aria-label="Navegación principal"
     >
       <a
         class="header__link"

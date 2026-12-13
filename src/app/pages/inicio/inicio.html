@@ -2,7 +2,6 @@
   <section
     class="hero"
     [class.hero--intro]="introActiva()"
-    aria-label="Presentación del I Rally Classic Motor"
   >
     <video
       class="hero__media"
@@ -33,7 +32,7 @@
     </div>
   </section>
 
-  <section class="destacados" aria-labelledby="titulo-destacados">
+  <section class="destacados">
     <div class="destacados__container">
       <div class="destacados__header">
         <div>
@@ -55,7 +54,6 @@
                 class="destacado-grupo__categoria"
                 routerLink="/catalogo"
                 [queryParams]="{ categoria: vehiculo.categoria }"
-                [attr.aria-label]="'Filtrar catálogo por categoría ' + vehiculo.categoria"
               >
                 <span class="destacado-grupo__categoria-texto">{{ vehiculo.categoria }}</span>
                 <span class="destacado-grupo__categoria-flecha" aria-hidden="true">→</span>
@@ -69,7 +67,7 @@
     </div>
   </section>
 
-  <section class="ubicacion" aria-labelledby="titulo-ubicacion">
+  <section class="ubicacion">
     <div class="ubicacion__container">
       <div class="ubicacion__grid">
         <div class="ubicacion__info">

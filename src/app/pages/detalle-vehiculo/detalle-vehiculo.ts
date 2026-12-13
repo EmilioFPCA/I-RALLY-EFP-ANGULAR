@@ -1,6 +1,7 @@
 import { Component, computed, inject, input, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { Vehiculo } from '../../models/vehiculo';
+import { Animaciones } from '../../services/animaciones';
 import { Vehiculos } from '../../services/vehiculos';
 
 @Component({
@@ -11,10 +12,13 @@ import { Vehiculos } from '../../services/vehiculos';
 })
 export class DetalleVehiculo {
   private readonly vehiculosService = inject(Vehiculos);
+  private readonly animaciones = inject(Animaciones);
   private readonly router = inject(Router);
 
   // Vehículo resuelto por vehiculoResolver e inyectado gracias a withComponentInputBinding()
   readonly vehiculo = input.required<Vehiculo>();
+
+  protected readonly duracionPasoMs = this.animaciones.cuadernoPasoMs;
 
   protected readonly anillas = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   protected readonly direccionPaso = signal<'siguiente' | 'anterior' | null>(null);
@@ -42,7 +46,7 @@ export class DetalleVehiculo {
       this.router.navigate(['/catalogo', idDestino]);
       setTimeout(() => {
         this.direccionPaso.set(null);
-      }, 60);
-    }, 260);
+      }, this.animaciones.cuadernoReboteMs);
+    }, this.animaciones.cuadernoPasoMs);
   }
 }

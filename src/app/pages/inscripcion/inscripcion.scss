@@ -26,33 +26,6 @@
 
 .inscripcion__header {
   grid-area: cabecera;
-  padding-bottom: $space-lg;
-  border-bottom: 2px solid $color-primary;
-}
-
-.inscripcion__eyebrow {
-  margin: 0 0 $space-2xs;
-  font-family: $font-mono;
-  font-size: $text-xs;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: $color-primary;
-}
-
-.inscripcion__title {
-  margin: 0 0 $space-xs;
-  font-size: $text-3xl;
-
-  @include desktop {
-    font-size: $text-4xl;
-  }
-}
-
-.inscripcion__subtitle {
-  margin: 0;
-  max-width: 72ch;
-  color: $color-text-muted;
 }
 
 // --------------------------------------------------------------------------
@@ -103,25 +76,76 @@
 }
 
 // --------------------------------------------------------------------------
-// Formulario principal
+// Formulario principal (Folio oficial en papel crema)
 // --------------------------------------------------------------------------
 .inscripcion__contenido {
   grid-area: formulario;
 }
 
 .form-card {
+  position: relative;
   display: grid;
   gap: $space-xl;
   padding: $space-lg;
-  background-color: $color-surface;
-  border: 1px solid $color-chrome;
-  border-top: 4px solid $color-primary;
-  border-radius: $radius-md;
-  box-shadow: $shadow-sm;
+  background-color: #f6f0e4;
+  border: 1px solid #d5c9b4;
+  border-top: 5px solid $color-primary;
+  border-radius: 2px;
+  box-shadow: 0 12px 30px rgba(20, 18, 19, 0.16), 0 1px 0 #ebe2d2 inset;
 
   @include tablet {
-    padding: $space-xl;
+    padding: $space-2xl;
   }
+}
+
+.folio-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-md;
+  padding-bottom: $space-md;
+  border-bottom: 2px double #c4b59b;
+}
+
+.folio-head__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.folio-head__club {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $color-primary;
+}
+
+.folio-head__title {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $text-2xl;
+  color: $color-text;
+}
+
+.folio-head__sub {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.folio-head__sello {
+  padding: $space-2xs $space-sm;
+  border: 2px solid $color-primary;
+  border-radius: $radius-sm;
+  font-family: $font-mono;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: $color-primary;
+  transform: rotate(-3deg);
 }
 
 .form-section {
@@ -134,7 +158,7 @@
   width: 100%;
   margin-bottom: $space-md;
   padding-bottom: $space-xs;
-  border-bottom: 1px solid $color-chrome;
+  border-bottom: 1px dashed #c4b59b;
   font-family: $font-display;
   font-size: $text-xl;
   font-weight: 600;
@@ -176,8 +200,8 @@
 .form-field__textarea {
   width: 100%;
   padding: $space-sm;
-  background-color: $color-bg;
-  border: 1px solid $color-chrome;
+  background-color: #fdfbf7;
+  border: 1px solid #cfc3ae;
   border-radius: $radius-sm;
   font-family: $font-body;
   font-size: $text-sm;
@@ -186,7 +210,7 @@
 
   &:focus {
     border-color: $color-primary;
-    background-color: $color-surface;
+    background-color: #ffffff;
   }
 }
 
@@ -218,9 +242,9 @@
   display: grid;
   gap: $space-md;
   padding: $space-md;
-  background-color: $color-bg;
+  background-color: #fdfbf7;
   border: 1px dashed $color-primary;
-  border-radius: $radius-md;
+  border-radius: $radius-sm;
 }
 
 .upload__input {
@@ -264,14 +288,20 @@
 }
 
 // --------------------------------------------------------------------------
-// Consentimiento y acciones
+// Bloque de declaración y firma oficial
 // --------------------------------------------------------------------------
-.form-consent {
+.firma {
   display: grid;
-  gap: $space-xs;
-  padding: $space-md;
-  background-color: $color-bg;
-  border-radius: $radius-sm;
+  gap: $space-md;
+  padding-top: $space-lg;
+  border-top: 2px double #c4b59b;
+}
+
+.firma__heading {
+  margin: 0;
+  font-family: $font-display;
+  font-size: $text-xl;
+  color: $color-primary;
 }
 
 .form-consent__label {
@@ -288,9 +318,74 @@
   accent-color: $color-primary;
 }
 
-.form-actions {
+.firma__zona {
+  display: grid;
+  gap: $space-lg;
+  align-items: end;
+  margin-top: $space-sm;
+  padding: $space-lg;
+  background-color: #fdfbf7;
+  border: 1px solid #d5c9b4;
+  border-radius: $radius-sm;
+
+  @include tablet {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.firma__caja {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+.firma__rubrica {
+  margin: 0;
+  min-height: 44px;
+  padding-bottom: $space-xs;
+  border-bottom: 1px solid $color-text;
+  font-family: $font-display;
+  font-size: $text-2xl;
+  font-style: italic;
+  color: $color-primary-dark;
+
+  &--placeholder {
+    font-size: $text-base;
+    color: #9b9182;
+  }
+}
+
+.firma__linea {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+.firma__fecha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $space-sm;
+
+  @include tablet {
+    align-items: flex-end;
+  }
+}
+
+.firma__lugar {
+  font-family: $font-mono;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.firma__btn {
+  width: 100%;
+
+  @include tablet {
+    width: auto;
+  }
 }
 
 // --------------------------------------------------------------------------
