@@ -6,7 +6,7 @@ Trabajo Evaluable **DIW-T1** — Diseño de Interfaces Web (2º DAW · Joyfe, cu
 ## Enlaces del proyecto
 
 - **Repositorio público (GitHub):** https://github.com/EmilioFPCA/I-RALLY-EFP-ANGULAR
-- **Aplicación desplegada en producción:** *(Pendiente de añadir URL de Vercel / Netlify / GitHub Pages)*
+- **Aplicación desplegada en producción:** https://irallyefpangular.vercel.app
 
 ## Secciones y arquitectura
 
